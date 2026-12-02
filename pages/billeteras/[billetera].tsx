@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, useRef } from 'react'
-import { AugmentedSwiperProps, NextPageAugmented, ProductType } from 'types'
+import { NextPageAugmented, ProductType } from 'types'
 import { getProductPaths, getProduct } from '@/utils/db';
 import { GetStaticPaths, GetStaticProps } from 'next'
 import { useAppContext } from "contexts/AppContext";
@@ -20,12 +20,7 @@ import Footer from '@/components/modules/Footer/Footer';
 import PropositoCarrousel from '@/components/modules/PropositoCarrousel/PropositoCarrousel';
 import styles from '../../styles/Billetera.module.scss';
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore, { Pagination, Autoplay } from 'swiper';
-import "swiper/css";
-import "swiper/css/pagination"
 import ColoresCarrousel from '@/components/modules/ColoresCarrousel/ColoresCarrousel';
-SwiperCore.use([Pagination, Autoplay]);
 
 const recommendedProducts = ["quemanta", "tesh", "jauke"]
 

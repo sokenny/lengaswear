@@ -29,7 +29,7 @@ const testimonials:TestimonialsType = [
 const Home: NextPage = () => {
 
     const isMobile = useIsMobile();
-    const productsRef = useRef(null)
+    const productsRef = useRef<HTMLDivElement>(null)
     const { setModal } = useAppContext();
     const showVideo = () => setModal(<VideoPlayer src="/institucional.mp4" />)
 
@@ -69,7 +69,7 @@ export const ProcessVideoAsset:React.FC = () => {
     }, [isOnScreen])
     return (
         <div className={styles.ProcessVideoAsset} data-component="ProcessVideoAsset" ref={videoRef}>
-            <video src={src} poster="/relojes/process-placeholder.webp" autoPlay muted loop playsInline></video>
+            <video src={src || undefined} poster="/relojes/process-placeholder.webp" autoPlay muted loop playsInline></video>
         </div>
     )
 }

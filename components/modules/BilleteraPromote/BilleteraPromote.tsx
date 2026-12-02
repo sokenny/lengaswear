@@ -28,7 +28,7 @@ const BilleteraPromote:React.FC = () => {
                 controls={false}
                 muted={true}
                 loop={true}
-                src={previewSrc}
+                src={previewSrc || undefined}
                 />
             </div>
         </motion.section>

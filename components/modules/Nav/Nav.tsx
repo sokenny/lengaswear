@@ -55,9 +55,7 @@ const MobileNav:React.FC<{carrito: string[], hasScrolled: boolean}> = ({carrito,
                 </div>
                 <div className={styles.MobileNav__cart}>
                     <Link href="/carrito">
-                        <a>
-                            <CartLength carrito={carrito} />
-                        </a>
+                        <CartLength carrito={carrito} />
                     </Link>
                 </div>
             </div>
@@ -101,21 +99,15 @@ const DesktopNav:React.FC<{carrito: string[], hasScrolled: boolean}> = ({carrito
                 <div>
                     <div className={styles.DesktopNav__logo}>
                         <Link href="/">
-                            <a>
-                                <img src="/lengas.png" alt="Lengas logo" height={30} />
-                            </a>
+                            <img src="/lengas.png" alt="Lengas logo" height={30} />
                         </Link>
                     </div>
                     <ul>
                         <Link href="/relojes">
-                            <a><li
-                                className={router.route === '/relojes' ? styles['tab-active'] : ''}
-                                >Relojes</li></a>
+                            <li className={router.route === '/relojes' ? styles['tab-active'] : ''}>Relojes</li>
                         </Link>
                         <Link href="/billeteras">
-                            <a><li
-                                className={router.route === '/billeteras' ? styles['tab-active'] : ''}
-                                >Billeteras</li></a>
+                            <li className={router.route === '/billeteras' ? styles['tab-active'] : ''}>Billeteras</li>
                         </Link>
                     </ul>
                 </div>
@@ -128,8 +120,7 @@ const DesktopNav:React.FC<{carrito: string[], hasScrolled: boolean}> = ({carrito
                             </li>
                         </a>
                         <Link href="/carrito">
-                            <a>
-                                <li className={router.route === '/carrito'  ? styles['tab-active'] : ''}>
+                            <li className={router.route === '/carrito'  ? styles['tab-active'] : ''}>
                                     <div className={styles.DesktopNav__cart}>
                                         <div>
                                             <CartLength carrito={carrito} />
@@ -138,8 +129,7 @@ const DesktopNav:React.FC<{carrito: string[], hasScrolled: boolean}> = ({carrito
                                             {cart(undefined, "white")}
                                         </span>
                                     </div>
-                                </li>
-                            </a>
+                            </li>
                         </Link>
                     </ul>
                 </div>

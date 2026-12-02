@@ -7,32 +7,31 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@types/react-gtm-module": "^2.0.1",
-    "@types/smoothscroll-polyfill": "^0.3.1",
-    "axios": "^0.27.2",
-    "framer-motion": "^6.3.3",
-    "mongoose": "^8.0.3",
-    "next": "12.1.6",
-    "next-sitemap": "^3.1.7",
-    "react": "18.0.0",
-    "react-dom": "18.0.0",
+    "axios": "^1.21.1",
+    "framer-motion": "^14.14.0",
+    "next": "^16.4.6",
+    "next-sitemap": "^4.2.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-gtm-module": "^2.0.11",
-    "sass": "^1.50.0",
+    "sass": "^1.108.2",
     "smoothscroll-polyfill": "^0.4.4",
-    "swiper": "^8.1.4"
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "18.0.5",
-    "@types/react-dom": "18.0.1",
-    "eslint": "8.13.0",
-    "eslint-config-next": "12.1.5",
-    "typescript": "^5.3.3"
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-gtm-module": "^2.0.4",
+    "@types/smoothscroll-polyfill": "^0.3.4",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "^6.0.3"
   },
   "engines": {
-    "node": "20.x"
+    "node": ">=20.9.0"
   }
 }

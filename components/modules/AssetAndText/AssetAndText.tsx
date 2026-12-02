@@ -38,7 +38,7 @@ const AssetAndText:React.FC<AssetAndTextProps> = ({title, description, asset, ct
                 transition={{duration: 1.5}}
                 className={styles.imgContainer}
                 >
-                    <Image src={asset} layout="fill" objectFit='cover' alt={title} /> 
+                    <Image src={asset} fill style={{ objectFit: "cover" }} alt={title} /> 
                 </motion.div>
                 : 
                 asset}

@@ -12,7 +12,7 @@ const Terminos: NextPageAugmented = () => {
     return (
         <>
         <Head>
-            <title>Gracias | {process.env.NEXT_PUBLIC_APP_NAME}</title>
+            <title>{`Gracias | ${process.env.NEXT_PUBLIC_APP_NAME ?? ""}`}</title>
         </Head>
         <div className={styles.Gracias}>
             <header>

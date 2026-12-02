@@ -232,7 +232,7 @@ $delta: 10px;
 		transform: translateY(-$distance);
 	}
 	50% {
-		transform: translateY(-$distance -$delta);
+		transform: translateY(-$distance - $delta);
 	}
 	100% {
 		transform: translateY(-$distance);

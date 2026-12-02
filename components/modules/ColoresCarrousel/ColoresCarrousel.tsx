@@ -2,36 +2,34 @@
 import { useRef, useEffect } from "react";
 import Image from "next/image";
 import { useOnScreen } from "@/utils/index";
-import { AugmentedSwiperProps } from "types";
 import { ANIMATE_BREAKPOINT } from "@/utils/constants";
 import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore, { Pagination, Autoplay } from 'swiper';
+import type { Swiper as SwiperClass } from "swiper";
+import { Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination"
 import styles from './ColoresCarrousel.module.scss';
 
-SwiperCore.use([Pagination, Autoplay]);
-
 const ColoresCarrousel:React.FC<{billetera:string, showPagination?:false}> = ({billetera, showPagination=false}) => {
     
     const carrouselRef =  useRef<any>(null)
-    const swiperRef = useRef<any>(null)
+    const swiperRef = useRef<SwiperClass | null>(null)
     const slides = ["frente","abierto","costado","detalle"].map((foto)=> `/billeteras/${billetera}/${foto}.webp`)
-    const SwiperWRef:React.FC<AugmentedSwiperProps> = Swiper
     const carrouselIntersecting = useOnScreen(carrouselRef, ANIMATE_BREAKPOINT) 
 
     useEffect(()=>{
         if(carrouselIntersecting) {
-            (swiperRef.current !== null) && swiperRef.current.swiper.autoplay.start()
+            swiperRef.current?.autoplay?.start()
         }else{
-            (swiperRef.current !== null) && swiperRef.current.swiper.autoplay.stop()
+            swiperRef.current?.autoplay?.stop()
         }
     }, [carrouselIntersecting])
 
     return (
         <div className={`${styles.ColoresCarrousel}`} ref={carrouselRef}>
-            <SwiperWRef 
-            ref={swiperRef}
+            <Swiper 
+            onSwiper={(swiper) => { swiperRef.current = swiper }}
+            modules={[Pagination, Autoplay]}
             pagination={showPagination}
             slidesPerView={1.2}
             spaceBetween={5}
@@ -43,7 +41,7 @@ const ColoresCarrousel:React.FC<{billetera:string, showPagination?:false}> = ({b
                         <Image src={slide} height={600} width={522} alt={billetera} />
                     </SwiperSlide>
                 )}
-            </SwiperWRef>
+            </Swiper>
         </div>
     )
 }

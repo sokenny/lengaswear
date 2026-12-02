@@ -14,7 +14,7 @@ export const perkItems:{icon:ReactNode, title: string, text:string}[] = [
 
 const StoreInfo:React.FC = () => {
 
-    const divRef = useRef(null)
+    const divRef = useRef<HTMLDivElement>(null)
     const isIntersecting = useOnScreen(divRef, ANIMATE_BREAKPOINT);
     const hasIntersected = useRef(false)
     if(isIntersecting && !hasIntersected.current) hasIntersected.current = true;

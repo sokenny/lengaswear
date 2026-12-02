@@ -52,7 +52,7 @@ const Carrito: NextPageAugmented = () => {
     return (
         <>
         <Head>
-            <title>Carrito | {process.env.NEXT_PUBLIC_APP_NAME}</title>
+            <title>{`Carrito | ${process.env.NEXT_PUBLIC_APP_NAME ?? ""}`}</title>
         </Head>
         <div className={`${styles.Carrito} ${cartIsEmpty ? styles['Carrito-empty'] : ''}`} ref={carritoRef}>
             <div className="container" style={{paddingTop: 0}}>
@@ -148,9 +148,7 @@ const EmptyCart = () => {
         <section className={styles.EmptyCart}>
             <h1>Tu carrito se encuentra vacío!</h1>
             <Link href="/">
-                <a>
-                    <h2><span>Ir a comprar</span> <div>✨</div></h2>
-                </a>
+                <h2><span>Ir a comprar</span> <div>✨</div></h2>
             </Link>
         </section>
     )
@@ -320,9 +318,7 @@ const ProductRow:React.FC<{prdName:string, qty:number}> = ({prdName, qty}) => {
             <div className={styles.desktop}>
                 <div className={styles.image}>
                     <Link href={`/${product.category}/${product.name}`}>
-                        <a>
-                            <Image src={thumbnailSrc} layout="fill" objectFit="cover" alt={product.name} />
-                        </a>
+                        <Image src={thumbnailSrc} fill style={{ objectFit: "cover" }} alt={product.name} />
                     </Link>
                 </div>
                 <div className={styles.name}>
@@ -352,9 +348,7 @@ const ProductRow:React.FC<{prdName:string, qty:number}> = ({prdName, qty}) => {
             <div className={styles.mobile}>
                 <div className={styles.image}>
                     <Link href={`/${product.category}/${product.name}`}>
-                        <a>
-                            <Image src={thumbnailSrc} layout="fill" objectFit="cover" alt={product.name} />
-                        </a>
+                        <Image src={thumbnailSrc} fill style={{ objectFit: "cover" }} alt={product.name} />
                     </Link>
                 </div>
                 <div className={styles.cols}>

@@ -28,6 +28,12 @@
         .item{
             cursor: pointer;
 
+            >a{
+                display: block;
+                color: inherit;
+                text-decoration: none;
+            }
+
             .image{
                 height: 450px;
 

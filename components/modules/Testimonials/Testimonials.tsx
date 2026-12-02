@@ -2,12 +2,10 @@ import { TestimonialsType } from 'types';
 import { useIsMobile } from '@/utils/index';
 import { star } from '@/utils/icons';
 import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore, { Pagination } from 'swiper';
+import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination"
 import styles from './Testimonials.module.scss';
-
-SwiperCore.use([Pagination]);
 
 type TestimonialsProps = {
     testimonials: TestimonialsType,
@@ -24,6 +22,7 @@ const Testimonials:React.FC<TestimonialsProps> = ({testimonials}) => {
                 <div className={styles.section}>
                     <div className={styles.set}>
                         <Swiper 
+                        modules={[Pagination]}
                         pagination={true}
                         slidesPerView={isMobile ? 1 : 3}
                         spaceBetween={15}

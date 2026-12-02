@@ -9,7 +9,8 @@
         flex-direction: column;
     }
 
-    >div:first-child{
+    >a:first-child{
+        display: block;
         width: 60%;
         margin-right: $pxs3;
         
@@ -18,7 +19,8 @@
         }
     }
     
-    >div:last-child{
+    >a:last-child{
+        display: block;
         width: 40%;
         
         @include mobile{

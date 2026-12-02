@@ -66,7 +66,7 @@ const Reloj:NextPageAugmented<{reloj: ProductType}> = ({reloj}) => {
 }
 
 const WatchPartAsset:React.FC<{img:string, baseScale?:number}> = ({img, baseScale=1}) => {
-    const divRef = useRef(null)
+    const divRef = useRef<HTMLDivElement>(null)
     const isIntersecting = useOnScreen(divRef, ANIMATE_BREAKPOINT);
     const [cursor, setCursor] = useState<{x: number, y:number}>({x: 0, y: 0})
 
@@ -83,7 +83,7 @@ const WatchPartAsset:React.FC<{img:string, baseScale?:number}> = ({img, baseScal
             style={{y: -cursor.y / 45, x: -cursor.x / 45}}
             whileHover={{scale: baseScale * 0.9, transition:{duration: 1}}}
             >
-                <Image src={img} layout="fill" objectFit="contain" alt="Watch part" />
+                <Image src={img} fill style={{ objectFit: "contain" }} alt="Watch part" />
             </motion.div>
         </div>
     )

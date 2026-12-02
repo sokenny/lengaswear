@@ -1,0 +1,71 @@
+{
+  "config": {
+    "preOrderDate": null,
+    "mpCredentials": "juan"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "quemanta",
+      "price": 89000,
+      "sellingPrice": 89000,
+      "description": "Espíritu del árbol vivo dentro de la mitología Ona. Quemanta viste de cortezas, ramas y hojas de las lengas.",
+      "category": "relojes",
+      "stock": 8
+    },
+    {
+      "id": 2,
+      "name": "tesh",
+      "price": 89000,
+      "sellingPrice": 89000,
+      "description": "Derivado del término raíz en la lengua Selk'nam. Un objeto arraigado a la tierra y los valores que la preservan.",
+      "category": "relojes",
+      "stock": 8
+    },
+    {
+      "id": 3,
+      "name": "jauke",
+      "price": 89000,
+      "sellingPrice": 89000,
+      "description": "Proveniente de la palabra fuego en la lengua Selk'nam. Pieza en cancharana, por las vetas rojizas que expone.",
+      "category": "relojes",
+      "stock": 8
+    },
+    {
+      "id": 4,
+      "name": "mahai",
+      "price": 89000,
+      "sellingPrice": 89000,
+      "description": "Connotación de espíritu en la lengua Selk'nam. Denominado a partir de los tonos de magenta que luce.",
+      "category": "relojes",
+      "stock": 8
+    },
+    {
+      "id": 5,
+      "name": "chocolate",
+      "price": 42000,
+      "sellingPrice": 42000,
+      "description": "La simpleza de Lengas en una billetera. Altamente práctica y a prueba de chupín.",
+      "category": "billeteras",
+      "stock": 8
+    },
+    {
+      "id": 6,
+      "name": "suela",
+      "price": 42000,
+      "sellingPrice": 42000,
+      "description": "La simpleza de Lengas en una billetera. Altamente práctica y a prueba de chupín.",
+      "category": "billeteras",
+      "stock": 8
+    },
+    {
+      "id": 7,
+      "name": "boom",
+      "price": 42000,
+      "sellingPrice": 42000,
+      "description": "La simpleza de Lengas en una billetera. Altamente práctica y a prueba de chupín.",
+      "category": "billeteras",
+      "stock": 8
+    }
+  ]
+}

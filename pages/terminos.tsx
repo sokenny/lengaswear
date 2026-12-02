@@ -10,7 +10,7 @@ const Terminos: NextPageAugmented = () => {
     return (
         <>
         <Head>
-            <title>Terminos | {process.env.NEXT_PUBLIC_APP_NAME}</title>
+            <title>{`Terminos | ${process.env.NEXT_PUBLIC_APP_NAME ?? ""}`}</title>
         </Head>
         <div className={styles.Terminos}>
             <header>

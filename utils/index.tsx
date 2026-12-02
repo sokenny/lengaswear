@@ -40,7 +40,7 @@ export const useScrolledBottom = ():boolean => {
     return scrolledBottom;
 }
 
-export const useOnScreen = (ref:React.RefObject<HTMLDivElement>, percentage:number=0):boolean => {
+export const useOnScreen = <T extends Element>(ref:React.RefObject<T | null>, percentage:number=0):boolean => {
     const [isIntersecting, setIntersecting] = useState<boolean>(false)
     let observer:any;
     const ioConfiguration = {
@@ -56,7 +56,7 @@ export const useOnScreen = (ref:React.RefObject<HTMLDivElement>, percentage:numb
         }
 
         try{
-            observer.observe(ref.current)
+            ref.current && observer.observe(ref.current)
         }catch(e){
             console.log('Intersection observer failed: ', e)
         }
@@ -80,7 +80,7 @@ export const useIsMobile = ():{} => {
     return isMobile;
 }
 
-export const scrollTo = (ref:React.RefObject<HTMLDivElement>, yOffset=0, side="top") => {
+export const scrollTo = <T extends HTMLElement>(ref:React.RefObject<T | null>, yOffset=0, side:"top" | "bottom"="top") => {
     const element:any = ref.current;
     const y = element.getBoundingClientRect()[side] + window.pageYOffset + yOffset - (side === "bottom" ? window.innerHeight : 0);
     try{
@@ -149,7 +149,7 @@ export const getMotionProps = (variant:"slideVertical", isIntersecting=true, con
             initial: {opacity: 0, y: getValue(30)},
             animate: isIntersecting && {opacity: 1, y: 0},
             exit: {opacity: 0, y: getValue(30)},
-            transition: {duration: 1, ease: "easeOut"}
+            transition: {duration: 1, ease: "easeOut" as const}
         }
     }
     Object.keys(variants[variant]).map(function(key) {

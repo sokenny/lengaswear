@@ -52,11 +52,10 @@ const ProductItem:React.FC<ProductItemProps> = ({product}) => {
 
     return (
         <Link href={`${product.category}/${product.name}`}>
-            <a>
                 <div className={styles.ProductItem}>
                     <div className={styles.ProductItem__overlay} />
                     <div className={styles.ProductItem__image}>
-                        <Image src={`/${product.category}/${product.name}/thumbnail.webp`} layout="fill" objectFit="cover" alt={product.name} />
+                        <Image src={`/${product.category}/${product.name}/thumbnail.webp`} fill style={{ objectFit: "cover" }} alt={product.name} />
                     </div>
                     <div>
                         <h3>{capitalize(product.name)}</h3>
@@ -85,7 +84,6 @@ const ProductItem:React.FC<ProductItemProps> = ({product}) => {
                         }
                     </div>
                 </div>
-            </a>
         </Link>
     )
 }

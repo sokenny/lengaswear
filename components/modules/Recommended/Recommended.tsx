@@ -33,7 +33,7 @@ const Recommended:React.FC<{products: string[]}> = ({products}) => {
                     <Link href={`/${product.category}/${product.name}`}>
                         <div>
                             <div className={styles.image}>
-                                <Image layout="fill" objectFit={product.category === 'relojes' ? 'cover' : 'contain'} src={`/${product.category}/${product.name}/recommended.webp`} alt={product.name} />
+                                <Image fill style={{ objectFit: product.category === 'relojes' ? 'cover' : 'contain' }} src={`/${product.category}/${product.name}/recommended.webp`} alt={product.name} />
                             </div>
                             <div className={styles.info}>
                                 <h3>{capitalize(product.name)}</h3>

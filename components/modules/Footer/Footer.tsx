@@ -33,37 +33,25 @@ const Footer:React.FC<FooterProps> = ({theme}) => {
                 <ul>
                     <li>Productos</li>
                     <Link href="/billeteras">
-                        <a>
-                            <li>Billeteras</li>
-                        </a>
+                        <li>Billeteras</li>
                     </Link>
                     <Link href="/relojes">
-                        <a>
-                            <li>Relojes</li>
-                        </a>
+                        <li>Relojes</li>
                     </Link>
                     <Link href="/carrito">
-                        <a>
-                            <li>Carrito</li>
-                        </a>
+                        <li>Carrito</li>
                     </Link>
                 </ul>
                 <ul>
                     <li>Soporte</li>
                     <Link href="/terminos">
-                        <a>
-                            <li>FAQ</li>
-                        </a>
+                        <li>FAQ</li>
                     </Link>
                     <Link href="/terminos">
-                        <a>
-                            <li>Políticas de devolución</li>
-                        </a>
+                        <li>Políticas de devolución</li>
                     </Link>
                     <Link href="/terminos">
-                        <a>
-                            <li>Garantía</li>
-                        </a>
+                        <li>Garantía</li>
                     </Link>
                     <li>Contactanos</li>
                 </ul>

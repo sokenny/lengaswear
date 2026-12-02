@@ -55,12 +55,12 @@ const TopProductSection:React.FC<TopProductSectionProps> = ({imgs, product, onCt
                     {imgs.slice(product.category === 'billeteras' ? 1 : 0, 3).map((img, i)=>
                         <div key={img}>
                             {i === 0 && product.category !== 'billeteras' && <TopMobileInfo product={product} ctaRef={ctaRefMobile} specs={thisSpecs} addToCart={addToCart} /> }
-                            <Image src={img} layout="fill" objectFit='cover' key={img} alt={product.name} />
+                            <Image src={img} fill style={{ objectFit: "cover" }} key={img} alt={product.name} />
                         </div>
                     )}
                     <div ref={lastPicRef}>
                         <div>
-                            <Image src={imgs[3]} layout="fill" objectFit='cover' alt={product.name} />
+                            <Image src={imgs[3]} fill style={{ objectFit: "cover" }} alt={product.name} />
                         </div>
                         <div>
                             <TitleWDescription 

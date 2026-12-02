@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // pixel sizes
 $pxs1: 16px;
 $pxs2: 32px;
@@ -37,7 +39,7 @@ $colors : (
 );
 
 @function color ($color-name) {
-    @return map-get($colors, $color-name)
+    @return map.get($colors, $color-name)
 }
 
 $mobile: 800px;

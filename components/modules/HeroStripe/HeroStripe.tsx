@@ -7,10 +7,10 @@ import styles from './HeroStripe.module.scss';
 
 type HeroStripeProps= {
     title: string,
-    description: JSX.Element,
+    description: React.JSX.Element,
     cta: string,
     image: string,
-    extraText?:JSX.Element
+    extraText?: React.JSX.Element
 }
 
 const HeroStripe:React.FC<HeroStripeProps> = ({title, description, cta, image, extraText}) => {

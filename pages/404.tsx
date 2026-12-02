@@ -12,7 +12,7 @@ const Custom404 = ()=> {
     return (
         <>
             <Head>
-                <title>Ups... | {process.env.NEXT_PUBLIC_APP_NAME}</title>
+                <title>{`Ups... | ${process.env.NEXT_PUBLIC_APP_NAME ?? ""}`}</title>
             </Head>
             <main className={styles.Custom404}>
                 <div>

@@ -32,13 +32,13 @@ const Gallery:React.FC = () => {
                     className={`${styles.image} ${styles.image__one}`}
                     {...getMotionProps("slideVertical", hasIntersected.current)}
                     >
-                        <Image src="/gallery/relojes-de-madera-artesanales-1.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                        <Image src="/gallery/relojes-de-madera-artesanales-1.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
                     <motion.div 
                     className={`${styles.image} ${styles.image__two}`}
                     {...getMotionProps("slideVertical", hasIntersected.current, {delay: .8})}
                     >
-                        <Image src="/gallery/relojes-de-madera-artesanales-2.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                        <Image src="/gallery/relojes-de-madera-artesanales-2.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
 
                     <AnimatePresence>
@@ -48,13 +48,13 @@ const Gallery:React.FC = () => {
                         className={`${styles.image} ${styles.image__four}`}
                         {...getMotionProps("slideVertical", true)}
                         >
-                            <Image src="/gallery/relojes-de-madera-artesanales-6.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                            <Image src="/gallery/relojes-de-madera-artesanales-6.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                         </motion.div>
                         <motion.div 
                         className={`${styles.image} ${styles.image__three}`}
                         {...getMotionProps("slideVertical", true)}
                         >
-                            <Image src="/gallery/relojes-de-madera-artesanales-5.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                            <Image src="/gallery/relojes-de-madera-artesanales-5.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                         </motion.div>
                         </>
                     }
@@ -65,13 +65,13 @@ const Gallery:React.FC = () => {
                     className={`${styles.image} ${styles.image__three}`}
                     {...getMotionProps("slideVertical", hasIntersected.current, {delay: .5})}
                     >
-                        <Image src="/gallery/relojes-de-madera-artesanales-3.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                        <Image src="/gallery/relojes-de-madera-artesanales-3.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
                     <motion.div 
                     className={`${styles.image} ${styles.image__four}`}
                     {...getMotionProps("slideVertical", hasIntersected.current, {delay: 1})}
                     >
-                        <Image src="/gallery/relojes-de-madera-artesanales-4.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                        <Image src="/gallery/relojes-de-madera-artesanales-4.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
 
                     <AnimatePresence>
@@ -81,13 +81,13 @@ const Gallery:React.FC = () => {
                         className={`${styles.image} ${styles.image__one}`}
                         {...getMotionProps("slideVertical", true)}
                         >
-                            <Image src="/gallery/relojes-de-madera-artesanales-8.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                            <Image src="/gallery/relojes-de-madera-artesanales-8.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                         </motion.div>
                         <motion.div 
                         className={`${styles.image} ${styles.image__two}`}
                         {...getMotionProps("slideVertical", true)}
                         >
-                            <Image src="/gallery/relojes-de-madera-artesanales-7.webp" layout="fill" objectFit='cover' alt="Reloj de madera artesanal" />
+                            <Image src="/gallery/relojes-de-madera-artesanales-7.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                         </motion.div>
                         </>
                     }
