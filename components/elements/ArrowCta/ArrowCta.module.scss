@@ -1,20 +1,78 @@
 @import '../../../styles/variables';
 
 .ArrowCta{
-    display: flex;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
     font-family: Manrope;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .06em;
     cursor: pointer;
     width: fit-content;
+    color: color(w1);
 
-    >div:first-child{
-        margin-right: 15px;
+    .label{
+        white-space: nowrap;
     }
 
-    >div{
-        transition: .2s ease-in-out;
+    .circle{
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        border: 1px solid cream(.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color $dur-base $ease, border-color $dur-base $ease, color $dur-base $ease;
+
+        svg{
+            transition: transform $dur-base $ease;
+        }
     }
 }
 
-.ArrowCta:hover div:last-child{
-    transform: translateX(10px);
+.ArrowCta-gray{
+    color: color(b1);
+
+    .circle{
+        border-color: ink(.22);
+    }
+}
+
+.ArrowCta:hover .circle{
+    background-color: color(gold);
+    border-color: color(gold);
+    color: color(w1);
+
+    svg{
+        @include motion{
+            transform: translateX(3px);
+        }
+    }
+}
+
+.ArrowCta-pill{
+    background-color: color(w1);
+    color: color(b1);
+    font-size: 15px;
+    letter-spacing: .02em;
+    padding: 7px 7px 7px 28px;
+    gap: 20px;
+    border-radius: $radius-pill;
+    box-shadow: 0 12px 32px ink(.25);
+    transition: transform $dur-base $ease, box-shadow $dur-base $ease;
+
+    .circle{
+        background-color: color(b1);
+        border-color: color(b1);
+        color: color(w1);
+    }
+}
+
+.ArrowCta-pill:hover{
+    @include motion{
+        transform: translateY(-2px);
+    }
 }

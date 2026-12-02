@@ -34,5 +34,5 @@ const Custom404 = ()=> {
 
 export default Custom404;
 
-Custom404.nav = <Nav theme="scrolled" whiteFooter={true} />
-Custom404.footer = <Footer theme="white" />
+Custom404.nav = <Nav theme="scrolled" />
+Custom404.footer = <Footer />

@@ -70,10 +70,8 @@
     }
 
     h2{
-        font-size: 28px;
-        font-family: Silk Serif;
-        margin-bottom: 12px;
-        font-weight: 400;
+        font-size: $fs-h3;
+        margin-bottom: 14px;
     }
     >div{
         font-family: Manrope;
@@ -154,7 +152,7 @@
     >div{
         position: absolute;
         top: -50px;
-        transition: .2s;
+        transition: opacity $dur-base $ease;
 
         @include mobile{
             top: 0px;
@@ -202,16 +200,17 @@
     }
     
     >div{
+        @include overline;
+        font-size: 11px;
         position: absolute;
         bottom: 0;
-        background-color: rgba(255,255,255,0.5);
-        border: 1px solid rgba(0,0,0,0.1);
-        color: white;
-        padding: 8px 18px;
-        border-radius: 2px;
-        text-transform: uppercase;
-        font-size: .8rem;
-        color: rgba(0,0,0,0.5);
+        background-color: cream(.7);
+        border: 1px solid ink(.1);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        padding: 7px 16px;
+        border-radius: $radius-pill;
+        color: color(g1);
     }
 }
 
@@ -219,11 +218,13 @@ $distance: 80px;
 $delta: 10px;
 
 .DisAssembly-float{
-    >div:nth-child(1){
-        animation: float-crystal 5s ease-in-out infinite;
-    }
-    >div:nth-child(3){
-        animation: float-metal 5s ease-in-out infinite;
+    @include motion{
+        >div:nth-child(1){
+            animation: float-crystal 5s ease-in-out infinite;
+        }
+        >div:nth-child(3){
+            animation: float-metal 5s ease-in-out infinite;
+        }
     }
 }
 
@@ -252,9 +253,9 @@ $delta: 10px;
 
 .WatchSpecs{
     background-color: color(b1);
-    padding: var(--sp1);
+    padding: 112px var(--side);
     width: 100%;
-    color: white;
+    color: color(w1);
     display: flex;
 
     @include mobile{
@@ -287,9 +288,8 @@ $delta: 10px;
         }
     
         h2{
-            font-family: Silk Serif;
-            font-weight: 400;
-            margin-bottom: $pxs3;
+            font-size: $fs-h2;
+            margin-bottom: 48px;
         }
         >div{
             width: 100%;
@@ -298,7 +298,8 @@ $delta: 10px;
                 display: flex;
                 justify-content: space-between;
                 width: 100%;
-                margin-bottom: 28px;
+                padding: 18px 0;
+                border-top: 1px solid cream(.12);
 
                 .WatchSpecs__spec{
                     text-align: left;
@@ -309,9 +310,9 @@ $delta: 10px;
                     }
 
                     >div:first-child{
-                        text-transform: uppercase;
+                        @include overline;
                         color: color(gold);
-                        font-size: 12px;
+                        margin-bottom: 2px;
                     }
                     >div:last-child{
                         font-size: $fs1;
@@ -319,7 +320,7 @@ $delta: 10px;
                 }
             }
             .WatchSpecs__specRow:last-child{
-                margin-bottom: 0;
+                border-bottom: 1px solid cream(.12);
             }
         }
     }
@@ -332,15 +333,14 @@ $delta: 10px;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: rgb(238,238,238);
-    background: linear-gradient(90deg, rgb(243, 243, 243) 0%, rgb(206, 206, 206) 100%);
-    box-shadow: inset 8px 8px 10px rgba(0,0,0,0.05);
+    border-radius: $radius-lg;
+    background: linear-gradient(90deg, color(w1) 0%, color(w3) 100%);
+    box-shadow: inset 8px 8px 14px ink(.05);
 
     >div{
         position: relative;
         padding-left: 20px;
         width: 100%;
         height: 390px;
-        transition: .25s ease-out;
     }
 }

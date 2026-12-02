@@ -48,12 +48,12 @@ const TopProductSection:React.FC<TopProductSectionProps> = ({imgs, product, onCt
             <section className={styles.TopProductSection}>
                 <div className={styles.TopProductSection__gallery}>
                     {product.category === 'billeteras' &&
-                    <div style={{border: "1px solid rgba(0,0,0,0.1)"}}>
+                    <div className={styles.TopProductSection__carousel}>
                         <ColoresCarrousel billetera={product.name} />
                     </div>
                     }
                     {imgs.slice(product.category === 'billeteras' ? 1 : 0, 3).map((img, i)=>
-                        <div key={img}>
+                        <div key={img} className={i === 0 && product.category !== 'billeteras' ? styles.TopProductSection__withInfo : undefined}>
                             {i === 0 && product.category !== 'billeteras' && <TopMobileInfo product={product} ctaRef={ctaRefMobile} specs={thisSpecs} addToCart={addToCart} /> }
                             <Image src={img} fill style={{ objectFit: "cover" }} key={img} alt={product.name} />
                         </div>
@@ -79,8 +79,10 @@ const TopProductSection:React.FC<TopProductSectionProps> = ({imgs, product, onCt
                             <h1>{product.name}</h1>
                             <div className={styles.TopProductSection__description}>
                                 <div>{product.description}</div>
+                            </div>
+                            <div className={styles.TopProductSection__specs}>
                                 {thisSpecs.map((spec)=>
-                                    <div key={spec.label}>{spec.label}: <strong>{spec.value}</strong></div>
+                                    <span key={spec.label}>{spec.label} <strong>{spec.value}</strong></span>
                                 )}
                             </div>
                             {product.price === product.sellingPrice ? 
@@ -125,9 +127,11 @@ const TopMobileInfo:React.FC<{product: ProductType, ctaRef:any, specs: SpecType[
             </div>
             <div className={styles.TopProductSection__description}>
                 <div>{product.description}</div>
-                {specs.map((spec)=>
-                    <div key={spec.label}>{spec.label}: <strong>{spec.value}</strong></div>
-                )}
+                <div className={styles.TopProductSection__specs}>
+                    {specs.map((spec)=>
+                        <span key={spec.label}>{spec.label} <strong>{spec.value}</strong></span>
+                    )}
+                </div>
                 <AddToCart onClick={addToCart} product={product.name} />
             </div>
         </motion.div>
@@ -137,10 +141,10 @@ const TopMobileInfo:React.FC<{product: ProductType, ctaRef:any, specs: SpecType[
 const PurchaseInfo:React.FC = () => {
     
     const items:{icon:ReactNode, text: string}[] = useMemo(()=>[
-        {icon: returns(20, "gray"), text: 'Devoluciones hasta 7 días tras realizada tu compra.'},
-        {icon: shipping(20, "gray"), text: 'Envíos gratis a todo el país.'},
-        {icon: safePurchase(20, "gray"), text: 'Compra segura mediante crédito, débito o efectivo.'},
-        {icon: safe(20, "gray"), text: 'Garantía por 12 meses en caso de cualquier falla.'},
+        {icon: returns(26, "gray"), text: 'Devoluciones hasta 7 días tras realizada tu compra.'},
+        {icon: shipping(26, "gray"), text: 'Envíos gratis a todo el país.'},
+        {icon: safePurchase(26, "gray"), text: 'Compra segura mediante crédito, débito o efectivo.'},
+        {icon: safe(26, "gray"), text: 'Garantía por 12 meses en caso de cualquier falla.'},
     ], [])
 
     return (
@@ -149,7 +153,7 @@ const PurchaseInfo:React.FC = () => {
                 <motion.div 
                 className={styles.PurchaseInfo__item} 
                 key={item.text}
-                {...getMotionProps("slideVertical", true, {delay:0.1 * items.indexOf(item)})}
+                {...getMotionProps("stagger", true, {index: items.indexOf(item), delay: .3})}
                 >
                     <div>{item.icon}</div>
                     <div>{item.text}</div>

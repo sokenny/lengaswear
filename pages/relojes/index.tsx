@@ -13,7 +13,7 @@ const Relojes:NextPageAugmented<{relojes: ProductType[]}> = ({relojes}) => {
                 <title>Relojes | Lengas Wear</title>
             </Head>
             <ProductCategory 
-            title="Nuestros Relojes" 
+            title="Nuestros *Relojes*" 
             description="Encapsulando el tiempo en un objeto simbólico que busca representar las más lindas partes de nuestra Patagonia." 
             products={relojes}
             />
@@ -27,7 +27,7 @@ export const getStaticProps: GetStaticProps = async () => {
     return { props }
 }
 
-Relojes.nav = <Nav theme="scrolled" whiteFooter={true} />
-Relojes.footer = <Footer theme="white" />
+Relojes.nav = <Nav theme="scrolled" />
+Relojes.footer = <Footer />
 
 export default Relojes;

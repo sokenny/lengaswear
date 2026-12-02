@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { motion } from 'framer-motion';
 import { useAppContext } from "contexts/AppContext";
+import { motionTransition } from "@/utils/index";
 import ModalWaitingList from "@/components/modules/ModalWaitingList/ModalWaitingList";
 import styles from './AddToCart.module.scss';
 
@@ -46,19 +47,22 @@ const AddToCart:React.FC<{onClick: ()=>boolean, product:string}> = ({onClick, pr
     return (
         <motion.button
         className={`${styles.AddToCart} ${animate ? styles[`AddToCart-animate`] : ''} ${hasAdded ? styles[`AddToCart-agregado`] : ''}`}
-        whileTap={{scale: .95}}
+        whileHover={{y: -2}}
+        whileTap={{scale: .97}}
+        transition={motionTransition("fast")}
         onClick={handleClick}
         >
             <motion.div 
             className={styles.bg}
             initial={{width: "100%"}}
             animate={animate ? {width: "0%"} : {width: "100%"}}
-            transition={{duration: animate ? .25 : 0, ease: "circIn"}}
+            transition={animate ? motionTransition("fast") : {duration: 0}}
             ></motion.div>
             <motion.div 
             key={cta}
-            initial={{y: -5, opacity: 0}}
+            initial={{y: -6, opacity: 0}}
             animate={{y: 0, opacity: 1}}
+            transition={motionTransition("fast")}
             className={styles.cta}
             >
                 {cta}
@@ -71,7 +75,7 @@ const AddToCart:React.FC<{onClick: ()=>boolean, product:string}> = ({onClick, pr
                 className={styles.loader}
                 initial={{width: "100%"}}
                 animate={{width: "0%"}}
-                transition={{duration: 3.5}}
+                transition={{duration: 3.5, ease: "linear"}}
                 />
             }
         </motion.button>

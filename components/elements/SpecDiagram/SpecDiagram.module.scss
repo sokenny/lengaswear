@@ -1,0 +1,128 @@
+@import '../../../styles/variables';
+
+// Line drawings for the spec sections. They sit on the dark espresso background.
+// Stroke weights are set per diagram because each one has its own coordinate scale.
+.diagram{
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+
+    .object,
+    .detail,
+    .dashed,
+    .dim{
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    // the product itself
+    .object{
+        stroke: color(w1);
+        stroke-width: var(--stroke-object);
+    }
+
+    // lighter lines inside the product
+    .detail{
+        stroke: color(w1);
+        stroke-width: var(--stroke-detail);
+    }
+
+    // folds and pockets
+    .dashed{
+        stroke: cream(.72);
+        stroke-width: var(--stroke-detail);
+        stroke-dasharray: var(--dash);
+        stroke-linecap: butt;
+    }
+
+    // measurement brackets and leaders
+    .dim{
+        stroke: color(gold);
+        stroke-width: var(--stroke-dim);
+    }
+
+    .solid{
+        fill: color(w1);
+    }
+
+    .mark{
+        fill: cream(.5);
+    }
+
+    text{
+        font-family: Manrope;
+    }
+
+    .label{
+        font-size: var(--label-size);
+        font-weight: 600;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        fill: color(w1);
+    }
+
+    .value{
+        font-size: var(--value-size);
+        font-weight: 400;
+        letter-spacing: .02em;
+        fill: cream(.62);
+    }
+
+    .stamp{
+        font-size: var(--stamp-size);
+        font-weight: 500;
+        letter-spacing: .3em;
+        fill: cream(.5);
+    }
+}
+
+.watch{
+    --stroke-object: 1.75px;
+    --stroke-detail: 1.5px;
+    --stroke-dim: 1px;
+    --label-size: 11.5px;
+    --value-size: 12.5px;
+    max-width: 620px;
+    margin: 0 auto;
+
+    @include mobile{
+        --stroke-object: 2px;
+        --stroke-detail: 1.75px;
+        --stroke-dim: 1.25px;
+        --label-size: 12.5px;
+        --value-size: 13.5px;
+    }
+}
+
+.wallet{
+    --stroke-object: 3.2px;
+    --stroke-detail: 2.4px;
+    --stroke-dim: 1.8px;
+    --dash: 11px 11px;
+    --label-size: 22px;
+    --stamp-size: 19px;
+
+    // on a phone the drawing is about a fifth of its artwork size
+    @include mobile{
+        --stroke-object: 7px;
+        --stroke-detail: 5px;
+        --stroke-dim: 4.5px;
+        --dash: 18px 16px;
+        --label-size: 46px;
+        --stamp-size: 26px;
+    }
+
+    .label{
+        font-weight: 500;
+        letter-spacing: .14em;
+    }
+
+    // side labels follow the quarter turn of the drawing on phones
+    .turning{
+        @include motion{
+            transition: transform $dur-base $ease;
+        }
+    }
+}

@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useCallback, useState } from "react";
 import { useRouter } from "next/router";
 import { NextPageAugmented, ProductType } from "types";
 import { AnimatePresence, motion } from 'framer-motion';
-import { capitalize, scrollTo, formatNumber, provincias, fuentes, useFirstRender, useIsMobile } from "../utils";
+import { capitalize, scrollTo, formatNumber, provincias, fuentes, useFirstRender, useIsMobile, motionTransition } from "../utils";
 import { registerCheckout } from "api";
 import { NUMBER_BOUNCE_DISTANCE, WHATSAPP_LINK } from "@/utils/constants";
 import { chat } from "@/utils/icons";
 import { useAppContext } from "contexts/AppContext";
 import { perkItems } from "@/components/modules/StoreInfo/StoreInfo";
+import BrushIcon from "@/components/elements/BrushIcon/BrushIcon";
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -68,7 +69,8 @@ const Carrito: NextPageAugmented = () => {
                             <motion.div
                             style={{overflow: "hidden"}}
                             initial={{height: 0}}
-                            animate={router.query.step === "1" ? {height: "auto"} : {height: 0, opacity: 0}}
+                            animate={router.query.step === "1" ? {height: "auto", opacity: 1} : {height: 0, opacity: 0}}
+                            transition={motionTransition("base")}
                             >
                                 <CodigoDescuento />
                             </motion.div>
@@ -98,6 +100,7 @@ const Carrito: NextPageAugmented = () => {
                                     <motion.div
                                     initial={{y: -NUMBER_BOUNCE_DISTANCE}}
                                     animate={{y: 0}}
+                                    transition={motionTransition("fast")}
                                     key={checkout.cartGrossTotal}
                                     >
                                         {checkout.carrito.length > 1 
@@ -116,6 +119,7 @@ const Carrito: NextPageAugmented = () => {
                                 initial={{height:"auto"}}
                                 animate={{height:"auto"}}
                                 exit={{height: 0}}
+                                transition={motionTransition("base")}
                                 >
                                     <motion.div 
                                     className={styles.cta}
@@ -155,9 +159,28 @@ const EmptyCart = () => {
 }
 
 const slideDownProps = {
-    initial:{y: -10},
-    animate:{y: 0},
-    transition: {duration: .25, delay: .2}
+    initial:{y: -10, opacity: 0},
+    animate:{y: 0, opacity: 1},
+    transition: motionTransition("base", {delay: .1})
+}
+
+const STEPS = ["Carrito", "Contacto", "Envío"];
+
+const StepIndicator:React.FC<{current:number}> = ({current}) => {
+    return (
+        <ol className={styles.StepIndicator} aria-label={`Paso ${current} de ${STEPS.length}`}>
+            {STEPS.map((label, i)=>{
+                const step = i + 1;
+                const state = step < current ? 'step-done' : step === current ? 'step-current' : '';
+                return (
+                    <li key={label} className={state ? styles[state] : undefined} aria-current={step === current ? "step" : undefined}>
+                        <span>{`0${step}`}</span>
+                        {label}
+                    </li>
+                )
+            })}
+        </ol>
+    )
 }
 
 const StepOne:React.FC<{cartDetail:any}> = ({cartDetail}) => {
@@ -168,19 +191,20 @@ const StepOne:React.FC<{cartDetail:any}> = ({cartDetail}) => {
     return (
         <section className={styles.StepOne}>
             <div className={styles.header}>
-                <h1><motion.div {...slideDownProps}>01</motion.div>/03</h1>
-                <h2 {...slideDownProps}>
+                <StepIndicator current={1} />
+                <motion.h2 {...slideDownProps}>
                     {checkout.carrito.length > 1 ?
                     <motion.div 
                     className={styles.descuentoAplicado}
                     initial={{rotateX: 100, y: -10}} 
                     animate={{rotateX: 0, y: 0}} 
+                    transition={motionTransition("base")}
                     key={"aplicado"}
                     >10% off aplicado! Estas ahorrando <motion.span initial={{scale: 1.1}} animate={{scale: 1}} key={checkout.cartGrossTotal}>${formatNumber(checkout.cartGrossTotal - checkout.cartNetTotal)}</motion.span></motion.div>
                     :
-                    <motion.div initial={{y: -10}} animate={{y: 0}} key={"por aplicar"}>Llevando 2 o más productos tenés un 10% off!</motion.div>
+                    <motion.div initial={{y: -10}} animate={{y: 0}} transition={motionTransition("fast")} key={"por aplicar"}>Llevando 2 o más productos tenés un 10% off!</motion.div>
                     }
-                </h2>
+                </motion.h2>
             </div>
             <section className={styles.products}>
                 {sortedUniqueCartProducts.map((prdName) =>
@@ -190,7 +214,7 @@ const StepOne:React.FC<{cartDetail:any}> = ({cartDetail}) => {
             <div className={styles.storeInfo}>
                 {perkItems.map((item)=>
                 <div className={styles.perk} key={item.title}>
-                    <div>{item.icon}</div>
+                    <div><BrushIcon name={item.icon} size={34} color="gold" /></div>
                     <div>{`${item.title} ${item.text}`}</div>
                 </div>
                 )}
@@ -208,15 +232,16 @@ const StepTwo:React.FC = () => {
     return (
         <section className={styles.StepTwo}>
             <div className={styles.header}>
-                <h1><motion.div {...slideDownProps}>02</motion.div>/03</h1>
-                <h2 {...slideDownProps}>
+                <StepIndicator current={2} />
+                <motion.h2 {...slideDownProps}>
                     <div>Introducí tus datos de contacto!</div>
-                </h2>
+                </motion.h2>
             </div>
             <motion.section 
             className={styles.inputs}
             initial={{y: -10, opacity: 0}}
             animate={{y: 0, opacity: 1}}
+            transition={motionTransition("base", {delay: .15})}
             >
                 <div className={styles.inputRow}>
                     <LabelAndInput label="Nombre" type="text" value={checkout.nombre} onChange={(nombre)=>setCheckout({...checkout, nombre})} placeholder="Ryan" />
@@ -259,15 +284,16 @@ const StepThree:React.FC = () => {
     return (
         <section className={styles.StepThree}>
             <div className={styles.header}>
-                <h1><motion.div {...slideDownProps}>03</motion.div>/03</h1>
-                <h2 {...slideDownProps}>
+                <StepIndicator current={3} />
+                <motion.h2 {...slideDownProps}>
                     <div>Introducí tu información de envío</div>
-                </h2>
+                </motion.h2>
             </div>
             <motion.section 
             className={styles.inputs}
             initial={{y: -10, opacity: 0}}
             animate={{y: 0, opacity: 1}}
+            transition={motionTransition("base", {delay: .15})}
             >
                 <div className={styles.inputRow}>
                     <LabelAndInput label="País" type="text" value={checkout.pais} onChange={(pais)=>setCheckout({...checkout, pais})} placeholder="Argentina" disabled={true} />
@@ -337,6 +363,7 @@ const ProductRow:React.FC<{prdName:string, qty:number}> = ({prdName, qty}) => {
                     key={qty}
                     initial={{y: -NUMBER_BOUNCE_DISTANCE}}
                     animate={{y: 0}}
+                    transition={motionTransition("fast")}
                     >
                         ${formatNumber(product.sellingPrice * qty)}
                     </motion.div>
@@ -371,6 +398,7 @@ const ProductRow:React.FC<{prdName:string, qty:number}> = ({prdName, qty}) => {
                         key={qty}
                         initial={{y: -NUMBER_BOUNCE_DISTANCE}}
                         animate={{y: 0}}
+                        transition={motionTransition("fast")}
                         >
                             ${formatNumber(product.sellingPrice * qty)}
                         </motion.div>
@@ -398,16 +426,10 @@ const FixedCta:React.FC<{show:boolean, onClick: ()=>void}> = ({show, onClick}) =
         {show &&
             <motion.div 
             className={styles.FixedCta}
-            initial={{y: "100%", opacity: 1}}
+            initial={{y: 40, opacity: 0}}
             animate={{y: 0, opacity: 1}}
-            exit={{y: "100%", opacity: 1, 
-                transition:{duration: 0.5}
-            }}
-            transition={{
-                stiffness: 0,
-                ease: "easeOut",
-                duration: 1.2
-            }}
+            exit={{y: 40, opacity: 0, transition: motionTransition("fast")}}
+            transition={motionTransition("base")}
             >
                 <div>
                     <div className={styles.info}>
@@ -431,7 +453,7 @@ const FixedCta:React.FC<{show:boolean, onClick: ()=>void}> = ({show, onClick}) =
     )
 }
 
-Carrito.nav = <Nav theme="scrolled" whiteFooter={true} />
-Carrito.footer = <Footer theme="white" />
+Carrito.nav = <Nav theme="scrolled" />
+Carrito.footer = <Footer />
 
 export default Carrito;

@@ -1,15 +1,16 @@
-import { ReactNode, useRef } from "react";
+import { useRef } from "react";
 import { motion } from 'framer-motion';
 import { ANIMATE_BREAKPOINT } from '@/utils/constants';
 import { useOnScreen, getMotionProps } from "@/utils/index";
-import { returns, shipping, safePurchase, safe } from "@/utils/icons";
+import { BrushIconName } from "@/utils/icons/brush";
+import BrushIcon from "@/components/elements/BrushIcon/BrushIcon";
 import styles from './StoreInfo.module.scss';
 
-export const perkItems:{icon:ReactNode, title: string, text:string}[] = [
-    {icon: returns(25, "gold"), title: 'Devolución gratuita', text: 'hasta 7 días tras realizada tu compra.'},
-    {icon: shipping(25, "gold"), title: 'Envío gratis', text: 'a todo el país.'},
-    {icon: safePurchase(25, "gold"), title: 'Compra segura', text: 'mediante Mercadopago.'},
-    {icon: safe(25, "gold"), title: 'Garantía', text: 'por 12 meses en caso de cualquier falla.'},
+export const perkItems:{icon:BrushIconName, title: string, text:string}[] = [
+    {icon: "returns", title: 'Devolución gratuita', text: 'hasta 7 días tras realizada tu compra.'},
+    {icon: "shipping", title: 'Envío gratis', text: 'a todo el país.'},
+    {icon: "safePurchase", title: 'Compra segura', text: 'mediante Mercadopago.'},
+    {icon: "safe", title: 'Garantía', text: 'por 12 meses en caso de cualquier falla.'},
 ]
 
 const StoreInfo:React.FC = () => {
@@ -27,7 +28,9 @@ const StoreInfo:React.FC = () => {
                     className={styles.item} key={item.title}
                     {...getMotionProps("slideVertical", hasIntersected.current, {delay: (i+1)*.15})}
                     >
-                        <div className={styles.icon}>{item.icon}</div>
+                        <div className={styles.icon}>
+                            <BrushIcon name={item.icon} size={44} color="gold" drawn={hasIntersected.current} delay={.35 + i*.15} />
+                        </div>
                         <div>
                             <div>{item.title}</div>
                             <div>{item.text}</div>

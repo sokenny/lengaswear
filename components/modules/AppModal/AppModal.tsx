@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from 'contexts/AppContext';
+import { motionTransition } from '@/utils/index';
 import styles from './AppModal.module.scss'
 
 const AppModal:React.FC = () => {
@@ -14,14 +15,14 @@ const AppModal:React.FC = () => {
         initial={{opacity: 0}}
         animate={{opacity: 1}}
         exit={{opacity: 0}}
-        transition={{duration: .1}}
+        transition={motionTransition("fast")}
         onClick={()=>setModal(false)}
         >
             <motion.div
-            initial={{opacity: 0, scale: .8}}
-            animate={{opacity: 1, scale: 1}}
-            exit={{opacity: 0, scale: .8}}
-            transition={{duration: .1}}
+            initial={{opacity: 0, scale: .96, y: 16}}
+            animate={{opacity: 1, scale: 1, y: 0}}
+            exit={{opacity: 0, scale: .98, y: 8, transition: motionTransition("fast")}}
+            transition={motionTransition("base")}
             >
                 <div onClick={(e)=>e.stopPropagation()}>
                     {modal}

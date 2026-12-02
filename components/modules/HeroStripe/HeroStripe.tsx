@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useOnScreen, getMotionProps, scrollTo, useIsMobile } from '@/utils/index';
+import { useOnScreen, getMotionProps, motionTransition, scrollTo, useIsMobile, accent } from '@/utils/index';
 import { ANIMATE_BREAKPOINT } from '@/utils/constants';
 import ArrowCta from '@/components/elements/ArrowCta/ArrowCta';
 import styles from './HeroStripe.module.scss';
@@ -35,17 +35,17 @@ const HeroStripe:React.FC<HeroStripeProps> = ({title, description, cta, image, e
                 {...getMotionProps("slideVertical", hasIntersected.current)}
                 ref={titleRef}
                 >
-                    {title}
+                    {accent(title)}
                 </motion.h3>
                 <motion.p 
                 className={styles.HeroStripe__description}
-                {...getMotionProps("slideVertical", hasIntersected.current, {delay: .2})}
+                {...getMotionProps("slideVertical", hasIntersected.current, {delay: .12})}
                 >
                     {description}
                 </motion.p>
                 <motion.div
                 className={styles.ctaContainer}
-                {...getMotionProps("slideVertical", hasIntersected.current, {delay: .4})}
+                {...getMotionProps("slideVertical", hasIntersected.current, {delay: .24})}
                 >
                     {!expand &&
                         <div onClick={handleCtaClick}>
@@ -57,7 +57,7 @@ const HeroStripe:React.FC<HeroStripeProps> = ({title, description, cta, image, e
                 <motion.p
                 className={styles.extraText}
                 initial={{opacity: 0, height: 0}}
-                animate={expand && {opacity: 1, height: "auto", transition: {duration: .5, stiffness: 0}}}
+                animate={expand && {opacity: 1, height: "auto", transition: motionTransition("base")}}
                 >
                     {extraText}
                 </motion.p>

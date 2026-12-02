@@ -7,26 +7,23 @@
     main{
         display: flex;
         justify-content: space-between;
+        align-items: flex-start;
 
         @include mobile{
             flex-direction: column;
+            align-items: stretch;
         }
 
         .header{
-            margin-bottom: $pxs3;
+            margin-bottom: 40px;
 
             @include mobile{
-                padding: $pxs3 0;
+                padding: $pxs2 0;
                 margin-bottom: 0;
             }
             
-            h1{
-                font-weight: 500;
-                font-size: $fs3;
-                font-family: Silk Serif;
-                display: flex;
-            }
             h2{
+                @include body-text;
                 color: color(g1);
                 font-weight: 400;
                 font-size: $fs1;
@@ -62,7 +59,7 @@
                 .perk{
                     display: flex;
                     align-items: center;
-                    padding: 25px;
+                    padding: 22px;
                     padding-left: 0;
                     font-size: 14px;
                     color: color(g1);
@@ -72,7 +69,11 @@
                     }
 
                     >div:first-child{
-                        margin-right: $pxs1;
+                        flex-shrink: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-right: 14px;
 
                         @include mobile{
                             transform: scale(.9);
@@ -83,45 +84,55 @@
         }
 
         .col2{
-            width: 30%;
-            height: 100%;
+            width: 32%;
+            position: sticky;
+            top: 110px;
 
             @include mobile{
                 width: 100%;
-                padding: 20px;
+                position: static;
+                padding: 20px 8px;
             }
 
             .detalle{
-                padding: $pxs3;
+                padding: 40px;
                 background-color: color(w2);
-                border: 1px solid rgba(0, 0, 0, 0.1);
+                border-radius: $radius-lg;
 
                 @include mobile{
-                    padding: $pxs2;
+                    padding: 28px 24px;
+                    border-radius: $radius-md;
                 }
 
                 h2{
-                    font-weight: 400;
-                    font-family: Silk Serif;
-                    margin-bottom: $pxs3;
+                    font-size: $fs-h3;
+                    margin-bottom: $pxs2;
 
                     @include mobile{
-                        margin-bottom: $pxs2;
+                        margin-bottom: 24px;
                     }
                 }
 
                 .listado{
+                    padding-bottom: 20px;
+                    border-bottom: 1px solid ink(.1);
+
                     ul{
-                        margin: 0;
+                        margin: 4px 0 0;
                         color: color(g1);
                     }
                 }
 
                 .envio{
-                    margin-top: $pxs3;
-                    margin-bottom: $pxs1;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px 0;
+                    border-bottom: 1px solid ink(.1);
+                    margin-bottom: 24px;
 
                     >div{
+                        @include overline;
                         color: color(g1);
                     }
                 }
@@ -134,7 +145,7 @@
 
                     >div{
                         color: color(gold);
-                        font-size: 20px;
+                        font-size: 22px;
                     }
                 }
 
@@ -144,37 +155,43 @@
                     .crossedTotal{
                         text-align: right;
                         text-decoration: line-through;
-                        font-size: 1rem;
-                        color: rgba(0,0,0,0.3);
+                        font-size: 14px;
+                        font-weight: 400;
+                        color: ink(.35);
                         position: absolute;
                         right: 0;
-                        top: -80%;
+                        top: -70%;
                     }
                 }
                 
 
                 .detalleLabel{
-                    font-family: Manrope;
+                    @include body-text;
                     font-size: $fs1;
-                    color: black;
+                    color: color(b1);
                     font-weight: 400;
                 }
 
                 .cta{
-                    margin-top: $pxs1;
-                    overflow: hidden;
+                    padding-top: 24px;
 
                     button{
                         width: 100%;
+                    }
+
+                    // el contenedor recorta al animar su altura, así que acá el botón no se eleva
+                    button:hover{
+                        box-shadow: none;
+                        transform: none;
                     }
                 }
             }
 
             .ayuda{
                 display: flex;
+                align-items: center;
                 color: color(g1);
-                padding: 35px 45px;
-                display: flex;
+                padding: 28px 40px;
                 justify-content: center;
                 text-align: left;
                 font-size: 14px;
@@ -184,11 +201,18 @@
                 }
                 
                 >div:first-child{
+                    display: flex;
                     margin-right: $pxs1;
                 }
 
+                >a{
+                    transition: color $dur-fast $ease;
+                }
+
                 >a:hover{
+                    color: color(b1);
                     text-decoration: underline;
+                    text-underline-offset: 4px;
                     cursor: pointer;
                 }
             }
@@ -196,20 +220,14 @@
 
         .inputRow{
             display: flex;
+            gap: $pxs1;
             width: 100%;
-            margin-bottom: $pxs2;
-            max-width: 500px;
+            margin-bottom: 20px;
+            max-width: 560px;
 
             >*{
-                width: 50%;
-            }
-
-            >*:first-child{
-                padding-right: $pxs2;
-
-                @include mobile{
-                    padding-right: $pxs1;
-                }
+                flex: 1;
+                min-width: 0;
             }
         }
 
@@ -222,9 +240,8 @@
         }
 
         .inputRow-full{
-            >*:first-child{
-                width: 100%;
-                padding-right: 0;
+            >*{
+                flex-basis: 100%;
             }
         }
     }
@@ -234,18 +251,66 @@
     min-height: auto;
 }
 
+.StepIndicator{
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    padding: 0;
+    margin: 0 0 28px;
+    max-width: 560px;
+
+    @include mobile{
+        margin-bottom: 20px;
+    }
+
+    li{
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-top: 12px;
+        border-top: 2px solid ink(.12);
+        color: ink(.38);
+        font-size: 14px;
+        transition: border-color $dur-base $ease, color $dur-base $ease;
+
+        span{
+            @include overline;
+            font-size: 11px;
+        }
+    }
+
+    .step-done{
+        border-color: color(gold);
+        color: color(g1);
+    }
+
+    .step-current{
+        border-color: color(b1);
+        color: color(b1);
+        font-weight: 500;
+    }
+}
+
 .ProductRow{
+    border: 1px solid ink(.1);
+    border-radius: $radius-md;
+    margin-bottom: 12px;
+    transition: border-color $dur-base $ease, background-color $dur-base $ease;
 
     >div{
-        padding: 10px 20px 10px 10px;
+        padding: 12px 20px 12px 12px;
         display: flex;
         justify-content: space-between;
     }
 
     .image{
+        flex-shrink: 0;
         width: 80px;
         height: 80px;
         position: relative;
+        border-radius: $radius-sm;
+        overflow: hidden;
+        background-color: color(w2);
     }
     
     .desktop{
@@ -259,22 +324,33 @@
             align-items: center;
             padding: 0 20px;
         }
+
+        >.image{
+            padding: 0;
+        }
         
         .name{
             width: 30%;
             
             h3{
-                font-weight: 400;
-                font-family: Manrope;
+                @include body-text;
+                font-size: 17px;
+                font-weight: 500;
             }
         }
         .price, .qty, .subTotal, .delete{
             min-width: 10%;
         }
 
+        .price{
+            color: color(g1);
+        }
+
         .subTotal{
             min-width: 20%;
+            justify-content: flex-end;
             text-align: right;
+            font-weight: 500;
         }
 
         .qty{
@@ -284,33 +360,43 @@
             }
             >div{
                 color: color(g1);
-                height: 20px;
-                width: 20px;
+                height: 28px;
+                width: 28px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                border-radius: 4px;
+                border-radius: 50%;
+                border: 1px solid ink(.14);
+                transition: background-color $dur-fast $ease, color $dur-fast $ease, border-color $dur-fast $ease;
             }
             >div:hover{
-                background-color: rgba(0,0,0,0.025);
+                background-color: color(b1);
+                border-color: color(b1);
+                color: color(w1);
             }
             >div:first-child{
-                margin-right: 10px;
+                margin-right: 8px;
             }
             >div:last-child{
-                margin-left: 10px;
+                margin-left: 8px;
             }
         }
     
         .delete{
-            transition: .2s;
+            transition: opacity $dur-fast $ease;
             opacity: 0;
             color: color(g1);
             font-size: 14px;
     
             span{
                 cursor: pointer;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+
+            span:hover{
+                color: color(b1);
             }
         }
     }
@@ -318,7 +404,7 @@
     .mobile{
         display: none;
         justify-content: flex-start;
-        padding-right: 40px;
+        padding-right: 20px;
 
         @include mobile{
             display: flex;
@@ -346,28 +432,30 @@
                 height: 100%;
 
                 h3{
-                    font-family: Manrope;
-                    font-weight: 400;
+                    @include body-text;
+                    font-size: 17px;
+                    font-weight: 500;
                     margin-bottom: 8px;
                     line-height: 1;
                 }
                 
                 .addSubstract{
                     display: flex;
-                    padding-bottom: 4px;
+                    padding-bottom: 2px;
 
                     >div{
-                        height: 14px;
-                        width: 14px;
-                        font-weight: bold;
+                        height: 26px;
+                        width: 26px;
+                        border-radius: 50%;
+                        border: 1px solid ink(.14);
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        color: rgba(0,0,0,0.3);
+                        color: color(g1);
                     }
 
                     >div:first-child{
-                        margin-right: 14px;
+                        margin-right: 10px;
                     }
                 }
             }
@@ -388,7 +476,8 @@
             }
 
             .qty{
-                font-size: 14px;
+                font-size: 12px;
+                letter-spacing: .1em;
                 color: color(g1);
                 text-transform: uppercase;
             }
@@ -398,9 +487,8 @@
 
 }
 
-.ProductRow:nth-child(odd){
-    background-color: color(w2);
-    border: 1px solid rgba(0,0,0,0.05);
+.ProductRow:hover{
+    border-color: ink(.22);
 }
 
 .ProductRow:hover .delete{
@@ -408,11 +496,16 @@
 }
 
 .CodigoDescuento{
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 
     >div:first-child{
         font-size: 14px;
         color: color(g1);
+        margin-bottom: 8px;
+    }
+
+    >div:last-child{
+        width: 100%;
     }
 
 }
@@ -422,7 +515,9 @@
     flex-direction: column;
 
     label{
-        font-size: 14px;
+        font-size: 13px;
+        color: color(g1);
+        margin-bottom: 6px;
     }
 
     input{
@@ -432,7 +527,7 @@
 
 .StepOne, .StepTwo, .StepThree{
     @include mobile{
-        padding: 0 20px;
+        padding: 0 8px;
     }
 }
 
@@ -452,7 +547,7 @@
     }
 }
 
-.StepTwp{
+.StepTwo{
     .cta{
         margin-top: $pxs2;
     }
@@ -475,26 +570,21 @@
         padding: 20px
     }
 
-    h1, h2{
-        font-weight: bold;
-        font-family: Manrope;
-    }
-
     h1{
-        font-size: 100px;
-        opacity: .2;
-        line-height: 120px;
-        margin-bottom: $pxs3;
+        font-size: clamp(44px, 7vw, 104px);
+        line-height: 1.05;
+        color: ink(.22);
+        margin-bottom: 48px;
         
         @include mobile{
-            font-size: 40px;
-            line-height: 50px;
-            margin-bottom: $pxs1;
+            margin-bottom: 24px;
         }
     }
     
     h2{
-        opacity: 1;
+        @include body-text;
+        font-size: $fs2;
+        font-weight: 500;
         color: color(b1);
         display: flex;
         
@@ -504,7 +594,7 @@
         }
         
         div{
-            transition: .2s;
+            transition: transform $dur-base $ease;
             margin-left: 8px;
 
         }
@@ -517,33 +607,41 @@
     
     h2:hover span{
         text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+
+    h2:hover div{
+        @include motion{
+            transform: translateX(4px);
+        }
     }
 }
 
 .FixedCta{
     position: fixed;
-    bottom: 0;
-    left: 0;
-    padding: 15px;
-    background-color: rgba(255,255,255,0.95);
-    width: 100%;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 14px;
+    background-color: cream(.88);
+    border: 1px solid ink(.1);
+    border-radius: $radius-lg;
+    box-shadow: 0 18px 50px ink(.22);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
     z-index: 4;
-    border: 1px solid rgba(0,0,0,0.1);
 
     .info{
         display: flex;
         justify-content: center;
-        align-items: center;
-        margin-bottom: 6px;
+        align-items: baseline;
+        margin-bottom: 10px;
         font-size: 17px;
         
         h1{
-            font-size: 17px;
-            font-weight: 400;
-            margin-right: 10px;
-            margin-right: $pxs1;
-            font-family: Silk Serif;
-            transform: translateY(2px);
+            @include overline;
+            margin-right: 12px;
+            color: color(g1);
         }
 
         .gross{
@@ -564,8 +662,9 @@
         justify-content: center;
         
         >button{
-            font-size: 12px;
-            padding: 10px $pxs3;
+            width: 100%;
+            font-size: 14px;
+            padding: 12px $pxs3;
         }
     }
 }

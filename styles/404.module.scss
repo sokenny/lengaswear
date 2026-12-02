@@ -1,37 +1,38 @@
 @import './variables';
 
 .Custom404{
-    height: 100vh;
+    min-height: 100vh;
+    display: flex;
 
     >div{
-        height: 100%;
+        flex: 1;
         width: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
+        padding: var(--pt1) var(--side) 96px;
     
         >div:first-child{
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: $pxs4;
+            margin-bottom: $pxs3;
 
             h2{
-                text-transform: uppercase;
+                @include overline;
                 color: color(gold);
-                font-weight: 500;
             }
 
             h1{
-                font-size: 180px;
-                font-family: Silk Serif;
+                font-size: clamp(120px, 18vw, 240px);
+                line-height: 1;
                 margin-bottom: 0;
             }
 
             >div{
-                margin-top: -50px;
                 font-size: $fs1;
+                color: color(g1);
             }
         }
     }

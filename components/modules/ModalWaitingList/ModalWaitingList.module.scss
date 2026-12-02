@@ -1,20 +1,24 @@
 @import '../../../styles/variables';
 
 .ModalWaitingList{
-    padding: $pxs2 $pxs3;
+    padding: 48px $pxs3;
     width: 600px;
     max-width: 100%;
     
     @include mobile{
-        padding: $pxs2 42px;
+        padding: 40px 28px;
     }
 
     .header{
         margin-bottom: $pxs2;
 
         >div:first-child{
-            font-family: Silk Serif;
-            font-size: $fs3;
+            font-family: 'Silk Serif';
+            font-weight: 300;
+            font-size: $fs-h2;
+            line-height: 1.15;
+            letter-spacing: -.01em;
+            margin-bottom: 12px;
         }
 
         >div:last-child{

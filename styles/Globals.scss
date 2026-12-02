@@ -3,22 +3,42 @@
 @font-face {
   font-family: 'Silk Serif';
   src: url('/fonts/SilkSerif/Silk Serif Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silk Serif';
+  src: url('/fonts/SilkSerif/Silk Serif Light Italic.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silk Serif';
+  src: url('/fonts/SilkSerif/Silk Serif Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 :root {
-  --sp1: 64px 5vw;
+  --side: 5vw;
+  --sp1: 64px var(--side);
   --sp2: 64px 10vw;
   --sp3: 64px 15vw;
 
-  --pt1: 150px;
+  --pt1: 170px;
 
   @include mobile{
-    --sp1: 64px 10px;
-    --pt1: 90px;
+    --side: 12px;
+    --pt1: 110px;
   }
 
   @include bigDesktop{
-    --sp1: 64px 15vw;
+    --side: 15vw;
   }
 }
 
@@ -28,7 +48,11 @@ body {
   margin: 0;
   overflow-x: hidden;
   font-family: Manrope;
-  letter-spacing: 1px;
+  letter-spacing: .02em;
+  background-color: color(w1);
+  color: color(b1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
     
     a {
       color: inherit;
@@ -41,6 +65,16 @@ body {
   line-height: 1.5;
 }
 
+::selection{
+  background-color: color(gold);
+  color: color(w1);
+}
+
+:focus-visible{
+  outline: 2px solid color(gold);
+  outline-offset: 3px;
+}
+
 ul {
     list-style-type: none;
     padding: 0;
@@ -48,10 +82,31 @@ ul {
 
 h1, h2, h3{
   margin: 0;
+  font-family: 'Silk Serif';
+  font-weight: 300;
+  letter-spacing: -.01em;
+  line-height: 1.12;
+
+  *{
+    line-height: inherit;
+  }
+
+  em{
+    font-style: italic;
+    font-weight: 300;
+  }
+}
+
+h1{
+  font-size: $fs-h1;
+}
+
+h2{
+  font-size: $fs-h2;
 }
 
 h3{
-  font-family: Silk Serif;
+  font-size: $fs-h3;
 }
 
 p{
@@ -65,14 +120,19 @@ input{
   background-color: transparent;
 }
 
+button{
+  font-family: Manrope;
+  letter-spacing: inherit;
+}
+
 .container{
   padding: var(--sp1);
 
   >section{
-      margin-bottom: $pxs3;
+      margin-bottom: 96px;
       
       @include mobile{
-        margin-bottom: $pxs2;
+        margin-bottom: 48px;
       }
   }
   >section:last-child{
@@ -115,25 +175,42 @@ div.swiper.noPagination{
   display: flex;
   justify-content: center;
   align-items: center;
+
+  // la foto no puede salirse de su slide y pisar a las vecinas
+  img{
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.swiper-pagination-bullet{
+  background-color: color(b1)!important;
+  transition: width $dur-base $ease, opacity $dur-base $ease, background-color $dur-base $ease;
 }
 
 .swiper-pagination-bullet-active{
   background-color: color(gold)!important;
+  width: 22px!important;
+  border-radius: $radius-pill!important;
 }
 
 .CarrouselSection .swiper-slide{
   display: flex;
   justify-content: flex-end;
+
+  img{
+    border-radius: $radius-md;
+  }
 }
 
 .CarrouselSection .swiper-wrapper::after{
-  background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255, 1) 90%);
+  background-image: linear-gradient(to bottom, cream(0), cream(1) 90%);
   width: 100%;
 }
 
 .CarrouselSection .swiper-slide{
   opacity: .4;
-  transition: .5s;
+  transition: opacity $dur-base $ease;
 }
 
 .CarrouselSection .swiper-slide.swiper-slide-active{
@@ -142,4 +219,5 @@ div.swiper.noPagination{
 
 .swiper-wrapper{
   transition-duration: .75s !important;
+  transition-timing-function: $ease !important;
 }

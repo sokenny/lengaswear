@@ -31,7 +31,7 @@ const Newsletter:React.FC = () => {
             <form onSubmit={(e)=>{e.preventDefault(); handleSubmit()}}>
                 <AssetAndText 
                 assetLeft={false} 
-                title="Suscribite a nuestro Newsletter!" 
+                title="Suscribite a nuestro *Newsletter!*" 
                 description="Mantenete informado acerca de nuevos lanzamientos, descuentos y novedades sobre el impacto que nuestro proyecto está generando." 
                 asset="/reloj-patagonia-madera-argentina.webp" 
                 ctaSection={<NewsletterInput 

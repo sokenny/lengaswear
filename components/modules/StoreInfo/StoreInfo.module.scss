@@ -4,16 +4,22 @@
 .StoreInfo{
     width: 100%;
     display: flex;
+    gap: 24px;
     min-height: 600px;
+
+    @include mobile{
+        gap: 12px;
+        min-height: 0;
+    }
 
     .info{
         background-color: color(w2);
+        border-radius: $radius-lg;
         width: 40%;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: $pxs4;
-        border: 1px solid rgba(0,0,0,0.1);
+        padding: clamp(40px, 7vw, 112px);
 
         >div{ 
             @include mobile{
@@ -22,18 +28,22 @@
         }
 
         @include mobile{
-            width: 70%;
-            padding: 20px 40px;
+            width: 68%;
+            padding: 28px 22px;
+            border-radius: $radius-md;
         }
     }
     .image{
         width: 60%;
+        border-radius: $radius-lg;
+        background-color: color(w2);
         background-image: url('/quemanta-madera-lenga.webp');
         background-size: cover;
         background-position: center;
 
         @include mobile{
-            width: 30%;
+            width: 32%;
+            border-radius: $radius-md;
         }
     }
 
@@ -41,36 +51,42 @@
         display: flex;
         align-items: center;
         font-family: Manrope;
-        margin-bottom: 40px;
+        margin-bottom: 36px;
 
         @include mobile{
             flex-direction: column;
             align-items: flex-start;
+            margin-bottom: 26px;
         }
 
         .icon{
-            align-self: flex-start;
-            margin-right: $pxs2;
+            flex-shrink: 0;
+            display: flex;
+            margin-right: 22px;
+
+            @include mobile{
+                margin: 0 0 8px -2px;
+
+                svg{
+                    width: 36px;
+                    height: 36px;
+                }
+            }
         }
 
         >div:last-child{
             >div:first-child{
-                text-transform: uppercase;
-                font-weight: 400;
-                font-size: 16px;
+                @include overline;
+                font-size: 13px;
                 color: color(b1);
 
                 @include mobile{
-                    font-size: 12px;
+                    font-size: 11px;
                 }
             }
             >div:last-child{
                 font-size: 14px;
                 color: color(g1);
-
-                @include mobile{
-                    font-size: 14px;
-                }
             }
         }
     }

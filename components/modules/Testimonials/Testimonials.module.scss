@@ -1,57 +1,98 @@
 @import '../../../styles/variables';
 
 .Testimonials{
-    padding: var(--sp1);
+    padding: 112px var(--side);
     font-family: Manrope;
     background-color: color(w2);
-    border: 1px solid rgba(0,0,0,0.1);
+
+    @include mobile{
+        padding: $pxs3 20px;
+    }
 
     >div{
-        padding: 0 100px;
-
-        @include mobile{
-            padding: 0 64px;
-        }
         
         h3{
-            margin-bottom: $pxs3;
-            font-size: $fs3;
-            font-family: Silk Serif;
-            font-weight: 300;
+            margin-bottom: 48px;
+            font-size: $fs-h2;
             
             @include mobile{
                 font-size: $fs2;
+                margin-bottom: $pxs2;
             }
         }
         
         .section{
-            .set{
-                display: flex;
-                justify-content: space-between;
+            .grid{
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+
+                @include mobile{
+                    grid-template-columns: 1fr;
+                }
                 
                 .testimonial{
-                    width: 250px;
+                    height: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 28px;
+                    background-color: color(w1);
+                    border-radius: $radius-md;
 
                     .stars{
                         display: flex;
-                        margin-bottom: 15px;
+                        margin-bottom: 18px;
 
                         >div{
-                            margin-right: 5px;
+                            display: flex;
+                            margin-right: 4px;
                         }
                     }
 
                     .quote{
-                        margin-bottom: 20px;
+                        flex: 1;
+                        margin-bottom: 24px;
+                        font-size: 15px;
+                        font-weight: 300;
                     }
 
                     .name{
-                        font-size: 18px;
+                        font-size: 15px;
+                        font-weight: 500;
                         color: color(gold);
                     }
                     .location{
                         color: color(g1);
                         font-size: 12px;
+                    }
+                }
+            }
+
+            .verMas{
+                display: flex;
+                justify-content: center;
+                padding-top: $pxs3;
+
+                @include mobile{
+                    padding-top: $pxs2;
+                }
+
+                button{
+                    font-family: inherit;
+                    font-size: 15px;
+                    font-weight: 500;
+                    color: color(b1);
+                    padding: 13px 30px;
+                    border: 1px solid ink(.25);
+                    border-radius: $radius-pill;
+                    background: transparent;
+                    cursor: pointer;
+                    transition: background-color $dur-base $ease, border-color $dur-base $ease, color $dur-base $ease;
+
+                    &:hover{
+                        background-color: color(b1);
+                        border-color: color(b1);
+                        color: color(w1);
                     }
                 }
             }

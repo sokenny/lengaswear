@@ -1,16 +1,50 @@
 import { useState, useEffect, useRef } from "react";
+import { useReducedMotion, useSpring } from "framer-motion";
 import { SpecType } from "types";
 
 export const colors:{} = {
     gold: '#BC8C3E',
     white: '#ffffff',
-    gray: '#757575',
-    lightgray: '#E5E5E5',
-    black: '#000000',
+    cream: '#F6F0E7',
+    gray: '#7A6E62',
+    lightgray: '#DDD2C2',
+    black: '#1C1613',
+    current: 'currentColor',
     chocolate: '#433A31',
     suela: '#94572B',
     boom: '#7A2625',
 }
+
+// Shared motion tokens. They mirror $ease and $dur-* in styles/_variables.scss.
+export const EASE:[number, number, number, number] = [0.22, 1, 0.36, 1];
+export const DURATION = { fast: .25, base: .6, slow: 1.1 };
+export const STAGGER = .08;
+
+export const motionTransition = (speed:keyof typeof DURATION = "base", extra:{delay?:number} = {}) => {
+    return {duration: DURATION[speed], ease: EASE, ...extra}
+}
+
+// Image offset that follows the cursor with a soft spring. Spread `x` and `y` into
+// the `style` of a motion element and attach `onMouseMove` to its container.
+export const useCursorParallax = (divisor=45) => {
+    const reduceMotion = useReducedMotion();
+    const spring = {stiffness: 70, damping: 22, mass: .7};
+    const x = useSpring(0, spring);
+    const y = useSpring(0, spring);
+    const onMouseMove = (e:React.MouseEvent) => {
+        if(reduceMotion) return;
+        x.set(-e.clientX / divisor);
+        y.set(-e.clientY / divisor);
+    }
+    return { x, y, onMouseMove }
+}
+
+// Turns "Uno con la *naturaleza*" into text with the starred part in italics.
+export const accent = (text:string):React.ReactNode => {
+    return text.split('*').map((part, i) => i % 2 === 1 ? <em key={i}>{part}</em> : part)
+}
+
+export const plain = (text:string):string => text.replace(/\*/g, '')
 
 export const useScrollPosition = ():number => {
     const[scrollPosition, setScrollPosition] = useState<number>(0)
@@ -84,7 +118,8 @@ export const scrollTo = <T extends HTMLElement>(ref:React.RefObject<T | null>, y
     const element:any = ref.current;
     const y = element.getBoundingClientRect()[side] + window.pageYOffset + yOffset - (side === "bottom" ? window.innerHeight : 0);
     try{
-        window.scrollTo({top: y, behavior: 'smooth'});
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top: y, behavior: reduceMotion ? 'auto' : 'smooth'});
     }catch(e:any){
         console.log('An error occured inside scrollTo function. Probably the window object can not be accessed: ', e.message)
     }
@@ -142,23 +177,30 @@ export const useFirstRender = () => {
     return isFirstRender.current;
 };
 
-export const getMotionProps = (variant:"slideVertical", isIntersecting=true, config:any={}) => {
-    const getValue = (defaultValue:number) => config.value ? config.value : defaultValue
+type MotionVariant = "slideVertical" | "fade" | "scaleIn" | "stagger";
+type MotionConfig = {value?:number, delay?:number, duration?:number, index?:number};
+
+// Entrance animations. Every variant shares the same curve; `stagger` is a slide
+// whose delay grows with `index`, for lists and grids.
+export const getMotionProps = (variant:MotionVariant, isIntersecting=true, config:MotionConfig={}) => {
+    const { value, delay = 0, duration, index = 0 } = config;
     const variants = {
-        slideVertical: {
-            initial: {opacity: 0, y: getValue(30)},
-            animate: isIntersecting && {opacity: 1, y: 0},
-            exit: {opacity: 0, y: getValue(30)},
-            transition: {duration: 1, ease: "easeOut" as const}
-        }
+        slideVertical: {hidden: {opacity: 0, y: value ?? 30}, shown: {opacity: 1, y: 0}},
+        stagger: {hidden: {opacity: 0, y: value ?? 24}, shown: {opacity: 1, y: 0}},
+        scaleIn: {hidden: {opacity: 0, scale: value ?? 1.08}, shown: {opacity: 1, scale: 1}},
+        fade: {hidden: {opacity: 0}, shown: {opacity: 1}},
     }
-    Object.keys(variants[variant]).map(function(key) {
-        if(key === "initial" || key === "animate" || key === "exit" || key === "transition"){
-            variants[variant][key] = {...variants[variant][key], ...config};
-        }
-    })
-    const motionProps = variants[variant]
-    return motionProps
+    const { hidden, shown } = variants[variant];
+    return {
+        initial: hidden,
+        animate: isIntersecting ? shown : hidden,
+        exit: hidden,
+        transition: {
+            duration: duration ?? (variant === "fade" ? DURATION.base : DURATION.slow),
+            ease: EASE,
+            delay: delay + (variant === "stagger" ? index * STAGGER : 0),
+        },
+    }
 }
 
 const months = {

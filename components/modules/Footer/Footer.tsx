@@ -5,20 +5,16 @@ import Link from "next/link";
 import VideoPlayer from "../VideoPlayer/VideoPlayer";
 import styles from './Footer.module.scss';
 
-type FooterProps = {
-    theme?: string,
-}
-
-const Footer:React.FC<FooterProps> = ({theme}) => {
+const Footer:React.FC = () => {
 
     const { setModal } = useAppContext();
     const showVideo = () => setModal(<VideoPlayer src="/institucional.mp4" />)
 
     return (
-        <footer className={`${styles.Footer} ${theme ? styles[`Footer-${theme}`] : ''}`}>
+        <footer className={styles.Footer}>
             <div className={styles.logo}>
                 <Link href="/">
-                    <img src="/lengas2.png" height={40} />
+                    <img src="/lengas.png" alt="Lengas" />
                 </Link>
             </div>
             <div className={styles.links}>
@@ -65,7 +61,7 @@ const Footer:React.FC<FooterProps> = ({theme}) => {
                 </div>
                 <div className={styles.seguinos}>
                     <a href={INSTAGRAM_LINK} target="_blank" rel="noreferrer">
-                        Seguinos! <div className={styles.ig}>{instagram(19, "white")}</div>
+                        Seguinos! <div className={styles.ig}>{instagram(19, "cream")}</div>
                     </a>
                 </div>
             </div>

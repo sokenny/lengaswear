@@ -3,7 +3,7 @@ import { NextPageAugmented, ProductType } from 'types';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { useAppContext } from "contexts/AppContext";
 import { getProductPaths, getProduct } from '@/utils/db';
-import { useOnScreen, capitalize, getMotionProps, scrollTo } from '@/utils/index'
+import { useOnScreen, useCursorParallax, capitalize, getMotionProps, motionTransition, scrollTo, accent, DURATION } from '@/utils/index'
 import { ANIMATE_BREAKPOINT } from '@/utils/constants'
 import { motion } from 'framer-motion'
 import { ParsedUrlQuery } from 'querystring'
@@ -18,6 +18,7 @@ import ArrowCta from '@/components/elements/ArrowCta/ArrowCta';
 import TopProductSection from '@/components/modules/TopProductSection/TopProductSection'
 import Recommended from '@/components/modules/Recommended/Recommended';
 import VideoPlayer from '@/components/modules/VideoPlayer/VideoPlayer';
+import WatchDiagram from '@/components/elements/SpecDiagram/WatchDiagram'
 import styles from '../../styles/Reloj.module.scss'
 
 const materials = ['cristal', 'madera', 'aluminio']
@@ -41,16 +42,16 @@ const Reloj:NextPageAugmented<{reloj: ProductType}> = ({reloj}) => {
             <FixedProductCta product={reloj} show={showFixedCta} addToCart={addThisToCart} />
             <TopProductSection imgs={imgs} product={reloj} onCtaIntersect={(isIntersecting)=>setShowFixedCta(!isIntersecting)} addToCart={addThisToCart} onViewSpecs={()=>scrollTo(specsRef, -150)} />
             <div className='container'>
-                <AssetAndText title="Hecho acá, por nosotros" description="Desde la obtención de materia prima al cepillado, torneado y ensamble de la pieza. Un ciclo productivo que reúne toda una cadena de productores nacionales. Conocé más del proceso." asset={<ProcessVideoAsset />} ctaSection={<div onClick={showVideo}><ArrowCta cta={"Ver mas"} color="gray" /></div>} assetLeft={false} />
+                <AssetAndText title="Hecho acá, *por nosotros*" description="Desde la obtención de materia prima al cepillado, torneado y ensamble de la pieza. Un ciclo productivo que reúne toda una cadena de productores nacionales. Conocé más del proceso." asset={<ProcessVideoAsset />} ctaSection={<div onClick={showVideo}><ArrowCta cta={"Ver mas"} color="gray" /></div>} assetLeft={false} />
             </div>
             <div className={styles.Reloj__slightGray}>
                 <div className='container'>
                     <SuiGeneris reloj={reloj.name} />
                     <div className={styles.Reloj__overlapSections}>
-                        <AssetAndText title="La función en la simplicidad" description="Un reloj que mantiene el cuadrante, bisel y caja unidos en una pieza pura e íntegra. Logrando un frente que enamora." asset={<WatchPartAsset img={`/relojes/${reloj.name}/cuadrante.webp`} />}  assetLeft={false} />
-                        <AssetAndText title="Aluminio aeroespacial" description="Una fina base de aluminio anodizado le da el toque de clase y elegancia. A su vez otorgando frescura a la muñeca y mayor durabilidad." asset={<WatchPartAsset img={`/relojes/tapa-aluminio.webp`} />} />
-                        <AssetAndText title="Pieza ultra ligera" description="Ligero e ingrávido, con un peso de tan solo 22grs. Lo suficiente para que no moleste en la muñeca, pero lo necesario para sentirlo parte de tu cuerpo." asset={<WatchPartAsset img={`/relojes/${reloj.name}/ligero.webp`} baseScale={2} />}  assetLeft={false} />
-                        <AssetAndText title="Hacemos más con menos" description="Queríamos avanzar hacia la simplicidad total, un matrimonio eficiente de forma y función. Replanteando completamente el concepto de hebillas." asset={<WatchPartAsset img={`/relojes/${reloj.name}/correas.webp`} />} />
+                        <AssetAndText title="La función en la *simplicidad*" description="Un reloj que mantiene el cuadrante, bisel y caja unidos en una pieza pura e íntegra. Logrando un frente que enamora." asset={<WatchPartAsset img={`/relojes/${reloj.name}/cuadrante.webp`} />}  assetLeft={false} />
+                        <AssetAndText title="Aluminio *aeroespacial*" description="Una fina base de aluminio anodizado le da el toque de clase y elegancia. A su vez otorgando frescura a la muñeca y mayor durabilidad." asset={<WatchPartAsset img={`/relojes/tapa-aluminio.webp`} />} />
+                        <AssetAndText title="Pieza *ultra ligera*" description="Ligero e ingrávido, con un peso de tan solo 22grs. Lo suficiente para que no moleste en la muñeca, pero lo necesario para sentirlo parte de tu cuerpo." asset={<WatchPartAsset img={`/relojes/${reloj.name}/ligero.webp`} baseScale={2} />}  assetLeft={false} />
+                        <AssetAndText title="Hacemos más con *menos*" description="Queríamos avanzar hacia la simplicidad total, un matrimonio eficiente de forma y función. Replanteando completamente el concepto de hebillas." asset={<WatchPartAsset img={`/relojes/${reloj.name}/correas.webp`} />} />
                     </div>
                 </div>
             </div>
@@ -68,20 +69,20 @@ const Reloj:NextPageAugmented<{reloj: ProductType}> = ({reloj}) => {
 const WatchPartAsset:React.FC<{img:string, baseScale?:number}> = ({img, baseScale=1}) => {
     const divRef = useRef<HTMLDivElement>(null)
     const isIntersecting = useOnScreen(divRef, ANIMATE_BREAKPOINT);
-    const [cursor, setCursor] = useState<{x: number, y:number}>({x: 0, y: 0})
+    const parallax = useCursorParallax();
 
     return (
         <div 
         className={styles.WatchPartAsset}
-        onMouseMove={(e)=>setCursor({x: e.clientX, y: e.clientY})}
+        onMouseMove={parallax.onMouseMove}
         >
             <motion.div
             ref={divRef}
             initial={{scale: baseScale * 2}}
             animate={isIntersecting && {scale: baseScale}}
-            transition={{duration: 1.5}}
-            style={{y: -cursor.y / 45, x: -cursor.x / 45}}
-            whileHover={{scale: baseScale * 0.9, transition:{duration: 1}}}
+            transition={motionTransition("slow")}
+            style={{y: parallax.y, x: parallax.x}}
+            whileHover={{scale: baseScale * 0.9}}
             >
                 <Image src={img} fill style={{ objectFit: "contain" }} alt="Watch part" />
             </motion.div>
@@ -92,7 +93,7 @@ const WatchPartAsset:React.FC<{img:string, baseScale?:number}> = ({img, baseScal
 export const TitleWDescription:React.FC<{title:string, description:string}> = ({title, description}) => {
     return (
         <div className={styles.TitleWDescription}>
-            <h2>{title}</h2>
+            <h2>{accent(title)}</h2>
             <div>{description}</div>
         </div>
     )
@@ -134,7 +135,7 @@ const SuiGeneris:React.FC<{reloj:string}> = ({reloj}) => {
             </div>
             <div ref={divRef}>
                 <TitleWDescription 
-                title="No dejamos nada al azar" 
+                title="No dejamos nada al *azar*" 
                 description="Representando todos los valores que Lengas simboliza. Como la transparencia, la sustentabilidad y la simplicidad." 
                 />
                 <div className={styles.SuiGeneris__materiales}>
@@ -150,7 +151,7 @@ const SuiGeneris:React.FC<{reloj:string}> = ({reloj}) => {
                             onMouseLeave={()=>setHovering("")} 
                             style={{backgroundImage: `url('${getMaterialImg(material)}')`}}
                             key={material} 
-                            {...getMotionProps("slideVertical", hasIntersected.current, {delay: .5 + (.1 * i), duration: .75})}
+                            {...getMotionProps("stagger", hasIntersected.current, {index: i, delay: .4})}
                             />
                         </motion.div>
                         )}
@@ -187,7 +188,7 @@ const DisAssembly:React.FC<{reloj: string, hovering:string}> = ({reloj, hovering
                 className={`${hovering !== '' && hovering !== material ? styles['DisAssembly__piece-notHovered'] : ''} ${styles['DisAssembly__piece']} ${styles[`DisAssembly__piece-${material}`]}`}
                 initial={{y: 0}}
                 animate={onScreen && {y: getY(material)}}
-                transition={{duration: 1.5, ease: "easeOut"}}
+                transition={motionTransition("slow")}
                 key={material}
                 >
                     <img src={getImg(material)} />
@@ -210,7 +211,7 @@ const Tag:React.FC<{hovering: string, material: string}> = ({hovering, material}
         <div className={styles.Tag}>
             <motion.div 
             className={styles.tag}
-            {...getMotionProps("slideVertical", hovering === material, {duration: .25})}
+            {...getMotionProps("slideVertical", hovering === material, {value: 8, duration: DURATION.fast})}
             >
                 {tagSpecs[material as keyof {}]}
             </motion.div>
@@ -247,7 +248,7 @@ const WatchSpecs:React.FC = () => {
             {...getMotionProps("slideVertical", hasIntersected.current)}
             ref={divRef1}
             >
-                <img src="/relojes/specs.webp" alt="Watch specs" />
+                <WatchDiagram active={hasIntersected.current} />
             </motion.div>
             <motion.div 
             className={styles.WatchSpecs__specs}

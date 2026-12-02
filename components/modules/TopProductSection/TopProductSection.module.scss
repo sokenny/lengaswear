@@ -1,5 +1,20 @@
 @import '../../../styles/variables';
 
+$gallery-gap: 12px;
+$gallery-gap-mobile: 8px;
+
+@mixin chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: $radius-pill;
+
+    strong{
+        font-weight: 500;
+    }
+}
 
 .TopProductSection{
     display: flex;
@@ -14,40 +29,48 @@
         }
     }
 
+    .TopProductSection__specs{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
     .TopProductSection__gallery{
         display: flex;
         flex-direction: column;
+        gap: $gallery-gap;
         width: 50%;
+        padding: $gallery-gap 0 0 $gallery-gap;
 
         @include mobile{
             width: 100%;
+            gap: $gallery-gap-mobile;
+            padding: $gallery-gap-mobile $gallery-gap-mobile 0;
         }
 
         .TopProductSection__mobileInfo{
             position: absolute;
-            bottom: $pxs3;
-            left: $pxs2;
-            z-index: 1;
-            color: white;
-            width: 60%;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            bottom: 28px;
+            left: 24px;
+            right: 24px;
+            z-index: 2;
+            color: color(w1);
 
             .TopProductSection__namePrice{
+                margin-bottom: 8px;
                 
                 >div:first-child{
                     font-size: 18px;
                     display: flex;
-                    align-items: center;
+                    align-items: baseline;
+                    gap: 14px;
                     
                     h1{
-                        font-family: Silk Serif;
-                        font-size: 18px;
-                        margin-right: $pxs1;
-                        text-transform: uppercase;
+                        font-size: 44px;
+                        text-transform: capitalize;
                     }
                     >div{
-                        opacity: .85;
-                        margin-top: -7px;
+                        opacity: .9;
                     }
                 }
 
@@ -56,23 +79,62 @@
             .TopProductSection__description{
                 font-size: 14px;
 
-                button{
-                    margin-top: $pxs1;
-                    font-size: 10px;
+                >div:first-child{
+                    max-width: 320px;
+                    margin-bottom: 14px;
+                    color: cream(.85);
+                }
+
+                .TopProductSection__specs{
+                    margin-bottom: 20px;
+
+                    >span{
+                        @include chip;
+                        @include glass;
+                    }
                 }
             }
 
         }
 
         >div{
+            @include frame;
             width: 100%;
-            margin-bottom: 10px;
             background-color: color(w2);
             position: relative;
+
+            @include mobile{
+                border-radius: $radius-md;
+            }
+        }
+
+        >div:not(.TopProductSection__carousel){
+            @include hover-zoom(1.03);
         }
 
         >div:nth-child(1){
             height: 90vh;
+        }
+
+        >div.TopProductSection__carousel{
+            @include mobile{
+                height: 64svh;
+                min-height: 420px;
+            }
+        }
+
+        // keeps the name and price readable over the photo
+        .TopProductSection__withInfo{
+            @include mobile{
+                &::after{
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    z-index: 1;
+                    background: linear-gradient(to top, ink(.9) 0%, ink(.5) 45%, ink(0) 78%);
+                    pointer-events: none;
+                }
+            }
         }
         >div:nth-child(2){
             height: 320px;
@@ -83,11 +145,28 @@
         >div:nth-child(4){
             height: 600px;
             position: relative;
+            // the text block sits outside the photo, so the frame moves to the photo itself
+            overflow: visible;
+            border-radius: 0;
+            background-color: transparent;
 
             >div:first-child{
+                @include frame;
                 position: relative;
                 width: 100%;
                 height: 100%;
+                background-color: color(w2);
+
+                @include mobile{
+                    border-radius: $radius-md;
+
+                    &::after{
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(to top, ink(.85) 0%, ink(.3) 55%, ink(0) 100%);
+                    }
+                }
             }
             >div:last-child{
                 width: 100%;
@@ -105,16 +184,16 @@
                 }
 
                 @include mobile{
-                    color: white;
+                    color: color(w1);
                     transform: translate(0);
                     align-items: flex-end;
-                    padding-bottom: $pxs3;
+                    padding-bottom: 40px;
                     padding-left: 0;
                     h2{
                         font-size: $fs2;
                     }
                     div{
-                        color: white;
+                        color: cream(.85);
                     }
                 }
             }
@@ -127,31 +206,43 @@
         width: 50%;
         display: flex;
         align-items: center;
-        padding: 100px;
+        justify-content: center;
+        padding: 88px 40px 24px;
         position: fixed;
         right: 0;
 
         >div{
-            width: 350px;
+            width: 100%;
+            max-width: 440px;
+            padding: 36px 40px;
+            border-radius: $radius-lg;
+            background-color: color(w2);
             color: color(g1);
 
             h1{
-                font-family: Silk Serif;
-                text-transform: uppercase;
-                font-size: $fs3;
+                font-size: clamp(38px, 3.6vw, 52px);
+                text-transform: capitalize;
                 color: color(b1);
+                margin-bottom: 10px;
             }
 
             .TopProductSection__description{
                 font-family: Manrope;
                 color: color(g1);
-                margin-bottom: $pxs2;
+                margin-bottom: 20px;
+            }
 
-                >div{
-                    margin-bottom: 11px;
-                }
-                >div:last-child{
-                    margin-bottom: 0;
+            .TopProductSection__specs{
+                margin-bottom: 24px;
+
+                >span{
+                    @include chip;
+                    border: 1px solid ink(.14);
+                    color: color(g1);
+
+                    strong{
+                        color: color(b1);
+                    }
                 }
             }
 
@@ -160,27 +251,33 @@
                 color: color(gold);
                 font-weight: 600;
                 font-family: Manrope;
-                margin-bottom: 20px;
-            }
-
-            >button{
-                margin-bottom: 42px;
+                margin-bottom: 18px;
             }
             
             .TopProductSection__verMas{
                 margin-top: $pxs1;
-                margin-bottom: 42px;
+                margin-bottom: 24px;
 
                 >div{
-                    margin-bottom: 10px;
+                    display: inline-block;
+                    font-size: 14px;
+                    text-decoration: underline;
+                    text-decoration-color: ink(.25);
+                    text-underline-offset: 5px;
                     cursor: pointer;
+                    transition: color $dur-fast $ease, text-decoration-color $dur-fast $ease;
+                }
+
+                >div:hover{
+                    color: color(b1);
+                    text-decoration-color: color(b1);
                 }
             }
 
             .wDiscount{
                 font-size: $fs2;
                 font-weight: 600;
-                margin-bottom: 20px;
+                margin-bottom: 18px;
                 
                 .price{
                     margin-right: 6px;
@@ -199,14 +296,32 @@
 .PurchaseInfo{
     display: flex;
     flex-direction: column;
+    gap: 9px;
+    padding-top: 22px;
+    border-top: 1px solid ink(.1);
+    font-size: 14px;
 
     .PurchaseInfo__item{
         display: flex;
         align-items: center;
-        margin-bottom: 10px;
 
         >div:first-child{
-            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 26px;
+            margin-right: 12px;
         }
+    }
+}
+
+// short screens: the purchase card keeps the essentials
+@media (max-height: 740px) {
+    .PurchaseInfo{
+        display: none;
+    }
+
+    .TopProductSection .TopProductSection__headerInfo > div .TopProductSection__verMas{
+        margin-bottom: 0;
     }
 }

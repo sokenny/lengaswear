@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useOnScreen, getMotionProps, scrollTo } from '@/utils/index';
+import { useOnScreen, getMotionProps, scrollTo, accent } from '@/utils/index';
 import { ANIMATE_BREAKPOINT } from '@/utils/constants';
 import Image from 'next/image';
 import styles from './Gallery.module.scss';
@@ -25,18 +25,18 @@ const Gallery:React.FC = () => {
                         {...getMotionProps("slideVertical", hasIntersected.current)}
                         ref={titleRef}
                         >
-                            Uno con la naturaleza
+                            {accent("Uno con la *naturaleza*")}
                         </motion.h3>
                     </div>
                     <motion.div 
                     className={`${styles.image} ${styles.image__one}`}
-                    {...getMotionProps("slideVertical", hasIntersected.current)}
+                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .1})}
                     >
                         <Image src="/gallery/relojes-de-madera-artesanales-1.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
                     <motion.div 
                     className={`${styles.image} ${styles.image__two}`}
-                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .8})}
+                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .3})}
                     >
                         <Image src="/gallery/relojes-de-madera-artesanales-2.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
@@ -63,13 +63,13 @@ const Gallery:React.FC = () => {
                 <div>
                     <motion.div 
                     className={`${styles.image} ${styles.image__three}`}
-                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .5})}
+                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .2})}
                     >
                         <Image src="/gallery/relojes-de-madera-artesanales-3.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
                     <motion.div 
                     className={`${styles.image} ${styles.image__four}`}
-                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: 1})}
+                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .4})}
                     >
                         <Image src="/gallery/relojes-de-madera-artesanales-4.webp" fill style={{ objectFit: "cover" }} alt="Reloj de madera artesanal" />
                     </motion.div>
@@ -97,7 +97,7 @@ const Gallery:React.FC = () => {
             {!showMore &&
             <div className={styles.verMas} ref={verMasRef}>
                 <motion.div 
-                {...getMotionProps("slideVertical", hasIntersected.current, {delay: 1.5})}
+                {...getMotionProps("slideVertical", hasIntersected.current, {delay: .5})}
                 onClick={()=>{setShowMore(true); scrollTo(verMasRef, -120)}}
                 >
                     Ver mas

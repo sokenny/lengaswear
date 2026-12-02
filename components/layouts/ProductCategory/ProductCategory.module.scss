@@ -5,31 +5,33 @@
     padding-top: var(--pt1);
 
     .header{
-        margin-left: 200px;
-        max-width: 350px;
-        margin-bottom: 80px;
+        max-width: 560px;
+        margin-bottom: 72px;
 
         @include mobile{
-            max-width: auto;
-            margin-left: 0;
-            padding: 0 $pxs3;
-            margin-bottom: $pxs3;
+            padding: 0 12px;
+            margin-bottom: 40px;
         }
 
         h1{
-            font-family: Silk Serif;
-            font-weight: 300;
+            font-size: $fs-h1;
+            margin-bottom: 18px;
 
             @include mobile{
-                font-size: $fs2;
+                margin-bottom: 12px;
             }
         }
 
         h2{
-            font-family: Manrope;
-            font-size: 14px;
-            font-weight: 400;
+            @include body-text;
+            max-width: 420px;
+            font-size: 16px;
+            font-weight: 300;
             color: color(g1);
+
+            @include mobile{
+                font-size: 14px;
+            }
         }
     }
 
@@ -37,12 +39,12 @@
         
         .products{
             display: grid;
-            grid-template-columns: 49.5% 49.5%;
-            column-gap: 10px;
-            row-gap: 10px;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
             margin-bottom: 80px;
 
             @include mobile{
+                gap: 8px;
                 margin-bottom: 0;
             }
         }
@@ -50,29 +52,32 @@
 }
 
 .ProductItem{
-    padding: 40px;
-    min-height: 250px;
-    color: white;
+    @include frame;
+    @include hover-zoom;
+    padding: 26px 30px;
+    min-height: 440px;
+    color: color(w1);
     display: flex;
     align-items: flex-end;
     position: relative;
     cursor: pointer;
-    transition: .25s;
+    background-color: color(w2);
 
     @include mobile{
-        padding: 20px;
-        min-height: 200px;
+        padding: 14px;
+        min-height: 260px;
+        border-radius: $radius-md;
     }
 
+    // soft shade so the name and price read directly on the photo
     .ProductItem__overlay{
-        height: 50%;
+        height: 62%;
         width: 100%;
-        background: linear-gradient(0deg, rgba(29, 29, 29, .3) 0%, rgba(255,255,255,0) 100%);
+        background: linear-gradient(0deg, ink(.78) 0%, ink(.42) 34%, ink(0) 100%);
         position: absolute;
         z-index: 1;
         left: 0;
         bottom: 0;
-        transition: .25s;
     }
 
     .ProductItem__image{
@@ -82,32 +87,61 @@
         left: 0;
         top: 0;    
         overflow: hidden;
-        background-color: color(w2);
-        border: 1px solid rgba(0,0,0,0.1);
     }
 
-    >div:last-child{
-        z-index: 1;
-        height: fit-content;
-        text-shadow: 2px 2px 2px rgba(0,0,0,0.7);
+    // name, a hairline that runs up to the price, and the price
+    .ProductItem__label{
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+
+        @include mobile{
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
 
         h3{
-            font-size: $fs2;
-            font-weight: 400;
+            font-size: 34px;
+            line-height: 1.1;
+
+            @include mobile{
+                font-size: 21px;
+            }
+        }
+
+        .rule{
+            flex: 1;
+            height: 1px;
+            background-color: cream(.38);
+            transform: translateY(-6px);
+            transition: background-color $dur-base $ease;
+
+            @include mobile{
+                display: none;
+            }
         }
 
         .price{
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: .04em;
 
             @include mobile{
-                font-size: 14px;
+                font-size: 13px;
+                opacity: .9;
             }
         }
 
         .wDiscount{
             display: flex;
+            font-size: 15px;
+            letter-spacing: .04em;
 
             @include mobile{
-                font-size: 14px;
+                font-size: 13px;
             }
 
             .price{
@@ -115,12 +149,14 @@
                 position: relative;
                 display: flex;
                 align-items: center;
+                font-weight: 400;
+                opacity: .75;
 
                 .lineThrough{
                     position: absolute;
                     width: 60px;
                     height: 1px;
-                    background-color: white;
+                    background-color: color(w1);
                 }
             }
 
@@ -131,10 +167,6 @@
     }
 }
 
-.ProductItem:hover .ProductItem__overlay{
-    opacity: 0;
-}
-
-.ProductItem:hover{
-    filter: brightness(1.15);
+.ProductItem:hover .rule{
+    background-color: color(gold);
 }

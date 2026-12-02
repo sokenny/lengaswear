@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from 'contexts/AppContext';
-import { formatNumber } from '@/utils/index';
+import { formatNumber, motionTransition } from '@/utils/index';
 import { ProductType } from 'types';
 import AddToCart from '@/components/elements/AddToCart/AddToCart';
 import styles from './FixedProductCta.module.scss';
@@ -20,16 +20,10 @@ const FixedProductCta:React.FC<FixedProductCtaProps> = ({product, show, addToCar
         {(show && !scrolledBottom) &&
             <motion.div 
             className={styles.FixedProductCta}
-            initial={{y: "100%", opacity: 1}}
+            initial={{y: 40, opacity: 0}}
             animate={{y: 0, opacity: 1}}
-            exit={{y: "100%", opacity: 1, 
-                transition:{duration: 0.5}
-            }}
-            transition={{
-                stiffness: 0,
-                ease: "easeOut",
-                duration: 1.2
-            }}
+            exit={{y: 40, opacity: 0, transition: motionTransition("fast")}}
+            transition={motionTransition("base")}
             >
                 <div>
                     <div className={styles.productInfo}>

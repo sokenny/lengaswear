@@ -13,7 +13,7 @@ const Billeteras:NextPageAugmented<{billeteras: ProductType[]}> = ({billeteras})
                 <title>Billeteras | Lengas Wear</title>
             </Head>
             <ProductCategory 
-            title="Nuestras Billeteras" 
+            title="Nuestras *Billeteras*" 
             description="Ser feliz es simple, ser simple no tanto. Nuestras billeteras vienen a proponer un andar más sencillo." 
             products={billeteras}
             />
@@ -27,7 +27,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
     return { props }
 }
 
-Billeteras.nav = <Nav theme="scrolled" whiteFooter={true} />
-Billeteras.footer = <Footer theme="white" />
+Billeteras.nav = <Nav theme="scrolled" />
+Billeteras.footer = <Footer />
 
 export default Billeteras;

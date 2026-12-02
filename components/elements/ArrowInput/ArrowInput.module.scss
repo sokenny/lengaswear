@@ -3,35 +3,62 @@
 .ArrowInput{
     position: relative;
     display: flex;
-    width: fit-content;
-    width: 185px;
+    width: 280px;
+    max-width: 100%;
     align-items: center;
+    color: color(b1);
 
     .arrowContainer{
-        transition: .2s ease-in-out;
         position: absolute;
-        right: 0;
-        padding: 0 10px 0 20px;
+        right: 6px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: ink(.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
+        transition: background-color $dur-base $ease, color $dur-base $ease;
+
+        svg{
+            transition: transform $dur-base $ease;
+        }
+    }
+
+    .loader{
+        position: absolute;
+        right: 16px;
     }
 
     input{
         width: 100%;
-        padding-right: 50px;
+        padding-right: 54px;
     }
 
     button{
         border: none;
         outline: none;
         background-color: transparent;
+        color: inherit;
         cursor: pointer;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
-.ArrowInput:hover .arrowContainer{
-    transform: translateX(10px);
-}
+.ArrowInput:hover .arrowContainer, .ArrowInput:focus-within .arrowContainer{
+    background-color: color(b1);
+    color: color(w1);
 
-.ArrowInput:hover .loader{
-    transform: translateX(0px);
+    svg{
+        @include motion{
+            transform: translateX(2px);
+        }
+    }
 }

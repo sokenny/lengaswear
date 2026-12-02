@@ -2,7 +2,7 @@
 
 .Gracias{
     padding: var(--sp1);
-    padding-top: var(--pt1);
+    padding-top: calc(var(--pt1) + 40px);
     min-height: 100vh;
     text-align: center;
 
@@ -10,38 +10,31 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        margin-bottom: $pxs2;
+        margin-bottom: $pxs3;
 
         h1{
-            font-weight: 400;
-            font-size: 100px;
-            font-family: Silk Serif;
-            margin-bottom: 0;
-
-            @include mobile{
-                font-size: $fs6;
-            }
+            font-size: clamp(64px, 10vw, 150px);
+            line-height: 1;
+            margin-bottom: 12px;
         }
         h2{
-            font-weight: 300;
-            font-size: $fs3;
-
-            @include mobile{
-                font-size: $fs2;
-            }
+            font-size: $fs-h3;
 
             span{
-                font-weight: 400;
+                font-style: italic;
                 color: color(gold);
             }
         }
     }
 
     main{
-        font-size: $fs3;
+        font-size: $fs2;
+        color: color(g1);
+        max-width: 720px;
+        margin: 0 auto;
 
         @include mobile{
-            font-size: $fs2;
+            font-size: $fs1;
         }
 
         p:first-child{
@@ -49,8 +42,14 @@
         }
 
         p a{
-            color: color(gold);
+            color: color(b1);
             text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color $dur-fast $ease;
+        }
+
+        p a:hover{
+            color: color(gold);
         }
     }
 }

@@ -1,66 +1,87 @@
 @import '../../../styles/variables';
 
 .Footer{
-    color: white;
-    padding: var(--sp1);
+    color: cream(.7);
+    padding: 96px var(--side) 80px;
     display: flex;
     justify-content: space-between;
+    gap: $pxs3;
     background-color: color(b1);
+    border-radius: $radius-lg $radius-lg 0 0;
     font-family: Manrope;
     font-weight: 300;
     font-size: 14px;
 
     @include mobile{
         flex-direction: column;
-        padding-left: 40px;
-        padding-right: 40px;
-        height: 100vh;
+        gap: 48px;
+        padding: 64px 28px 56px;
+        border-radius: $radius-md $radius-md 0 0;
     }
 
     .logo{
-        display: none;
-        filter: brightness(0) invert(.8);
+        flex-shrink: 0;
 
-        @include mobile{
-            display: block;
-            
-            img{
-                display: none;
+        a{
+            display: inline-flex;
+        }
+
+        img{
+            height: 96px;
+            width: auto;
+            filter: invert(1);
+            opacity: .92;
+            transition: opacity $dur-base $ease, transform $dur-slow $ease;
+
+            @include mobile{
+                height: 72px;
+            }
+        }
+
+        a:hover img{
+            opacity: 1;
+
+            @include motion{
+                transform: translateY(-3px);
             }
         }
     }
 
     .links{
         display: flex;
+        gap: 88px;
+
+        @include smallDesktop{
+            gap: 48px;
+        }
 
         @include mobile{
             display: grid;
-            grid-template-columns: 50% 50%;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 24px;
         }
 
         >ul{
             margin: 0;
-            margin-right: 100px;
-
-            @include mobile{
-                margin-bottom: $pxs1;
-            }
 
             >li:first-child{
-                font-weight: 600;
-                margin-bottom: $pxs2;
+                @include overline;
+                color: color(w1);
+                margin-bottom: 22px;
+                cursor: initial;
 
                 @include mobile{
-                    margin-bottom: 5px;
+                    margin-bottom: 14px;
                 }
             }
 
             >li:first-child:hover{
-                color: white;
+                color: color(w1);
             }
 
             li{
-                margin-bottom: 8px;
+                margin-bottom: 10px;
+                transition: color $dur-fast $ease;
             }
 
             li:hover{
@@ -73,23 +94,25 @@
                 order: 3;
             }
         }
-        >ul:last-child{
-            margin-right: 0;
-        }
     }
 
     .social{
+
+        a{
+            transition: color $dur-fast $ease;
+        }
 
         a:hover{
             color: color(gold);
         }
 
         >div:first-child{
-            font-weight: 600;
-            margin-bottom: $pxs2;
+            @include overline;
+            color: color(w1);
+            margin-bottom: 22px;
 
             @include mobile{
-                margin-bottom: $pxs1;
+                margin-bottom: 14px;
             }
         }
         >div:nth-child(2){
@@ -98,53 +121,18 @@
         >div:last-child{
             display: flex;
             font-weight: 500;
-
-            >div{
-                margin-left: 20px;
-            }
+            color: color(w1);
         }
 
         .seguinos a{
             display: flex;
+            align-items: center;
 
             .ig{
+                display: flex;
                 margin-left: 8px;
                 opacity: .8;
             }
         }
-    }
-}
-
-.Footer-white{
-    background-color: color(w2);
-    border-top: 1px solid rgba(0,0,0,0.1);
-
-    .logo, .ig{
-        filter: invert(.85);
-        opacity: 1;
-    }
-
-    .links{
-
-        >ul{
-            color: color(g1);
-
-            >li:first-child{
-                cursor: initial;
-                font-weight: 500;
-                margin-bottom: $pxs2;
-                color: color(b1);
-            }
-        }
-    }
-
-    .social{
-        >div:first-child{
-            cursor: initial;
-            font-weight: 500;
-            margin-bottom: $pxs2;
-            color: color(b1);
-        }
-        color: color(g1);
     }
 }

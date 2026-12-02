@@ -1,5 +1,6 @@
 import { useRef, useEffect } from "react";
 import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
 import { useOnScreen } from "@/utils/index";
 import { ANIMATE_BREAKPOINT } from "@/utils/constants";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -15,13 +16,15 @@ const PropositoCarrousel:React.FC = () => {
     const swiperRef = useRef<SwiperClass | null>(null)
     const carrouselIntersecting = useOnScreen(carrouselRef, ANIMATE_BREAKPOINT) 
 
+    const reduceMotion = useReducedMotion();
+
     useEffect(()=>{
-        if(carrouselIntersecting) {
+        if(carrouselIntersecting && !reduceMotion) {
             swiperRef.current?.autoplay?.start()
         }else{
             swiperRef.current?.autoplay?.stop()
         }
-    }, [carrouselIntersecting])
+    }, [carrouselIntersecting, reduceMotion])
     
     return (
         <div ref={carrouselRef}>

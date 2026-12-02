@@ -3,9 +3,10 @@
 .Terminos{
     padding: var(--sp1);
     padding-top: var(--pt1);
+    max-width: 1100px;
+    margin: 0 auto;
 
     header{
-        text-align: center;
         margin-bottom: $pxs3;
 
         @include mobile{
@@ -13,28 +14,26 @@
         }
         
         h1{
-            font-family: Silk Serif;
-            font-size: 80px;
-            font-weight: 400;
-
-            @include mobile{
-                font-size: 36px;
-            }
+            font-size: $fs-h1;
         }
     }
 
     main{
+        color: color(g1);
 
         >div{
             margin-bottom: $pxs2;
+            padding-top: $pxs2;
+            border-top: 1px solid ink(.1);
 
             h3{
-                font-weight: 400;
+                color: color(b1);
+                margin-bottom: 10px;
             }
         }
 
         ul{
-            margin-bottom: 10px 0 30px 0;
+            margin: 10px 0 30px 0;
         }
     }
 }

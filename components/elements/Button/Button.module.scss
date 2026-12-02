@@ -2,34 +2,59 @@
 
 .Button{
     background-color: color(b1);
-    color: white;
-    text-transform: uppercase;
+    color: color(w1);
+    font-size: 15px;
+    font-weight: 500;
     padding: $btnPadding;
     outline: none;
-    border: 1px solid transparent;
+    border: 1px solid color(b1);
+    border-radius: $radius-pill;
     cursor: pointer;
-    transition: .2s;
+    position: relative;
     display: flex;
     justify-content: center;
+    align-items: center;
+    transition: background-color $dur-base $ease, border-color $dur-base $ease, color $dur-base $ease, box-shadow $dur-base $ease, transform $dur-base $ease;
 }
 
-.Button:hover, .Button.Button-light{
+.Button:hover{
+    background-color: color(b2);
+    border-color: color(b2);
+    box-shadow: 0 12px 28px ink(.2);
+
+    @include motion{
+        transform: translateY(-2px);
+    }
+}
+
+.Button:active{
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.Button.Button-light{
     background-color: transparent;
-    border-color: color(g1);
-    color: color(g1);
+    border-color: ink(.25);
+    color: color(b1);
+}
+
+.Button.Button-light:hover{
+    background-color: color(b1);
+    border-color: color(b1);
+    color: color(w1);
+}
+
+.Button.Button-loading{
+    cursor: progress;
 }
 
 .Button.Button-inActive{
-    opacity: .2;
+    opacity: .3;
 }
 .Button.Button-inActive:hover{
     cursor: initial;
     background-color: color(b1);
-    color: white;
-}
-
-.Button.Button-loading:hover{
-    svg{
-        filter: invert(1);
-    }
+    border-color: color(b1);
+    box-shadow: none;
+    transform: none;
 }

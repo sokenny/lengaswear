@@ -35,7 +35,7 @@ const Terminos: NextPageAugmented = () => {
     )
 }
 
-Terminos.nav = <Nav theme="scrolled" whiteFooter={true} />
-Terminos.footer = <Footer theme="white" />
+Terminos.nav = <Nav theme="scrolled" />
+Terminos.footer = <Footer />
 
 export default Terminos;

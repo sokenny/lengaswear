@@ -1,7 +1,7 @@
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useOnScreen, getMotionProps } from '@/utils/index';
+import { useOnScreen, getMotionProps, accent, plain } from '@/utils/index';
 import { ANIMATE_BREAKPOINT } from '@/utils/constants';
 import styles from './AssetAndText.module.scss';
 
@@ -33,12 +33,10 @@ const AssetAndText:React.FC<AssetAndTextProps> = ({title, description, asset, ct
             <div className={styles.asset} ref={assetRef}>
                 {typeof asset === 'string' ? 
                 <motion.div 
-                initial={{scale: 1.2}}
-                animate={assetIntersecting && {scale: 1}}
-                transition={{duration: 1.5}}
+                {...getMotionProps("scaleIn", assetIntersected.current, {value: 1.15, duration: 1.4})}
                 className={styles.imgContainer}
                 >
-                    <Image src={asset} fill style={{ objectFit: "cover" }} alt={title} /> 
+                    <Image src={asset} fill style={{ objectFit: "cover" }} alt={plain(title)} /> 
                 </motion.div>
                 : 
                 asset}
@@ -48,17 +46,17 @@ const AssetAndText:React.FC<AssetAndTextProps> = ({title, description, asset, ct
                 {...getMotionProps("slideVertical", titleIntersected.current)}
                 ref={titleRef}
                 >
-                    {title}
+                    {accent(title)}
                 </motion.h3>
                 <motion.p
-                {...getMotionProps("slideVertical", titleIntersected.current, {delay: .2})}
+                {...getMotionProps("slideVertical", titleIntersected.current, {delay: .12})}
                 >
                     {description}
                 </motion.p>
                 {ctaSection &&
                 <motion.div 
                 className={styles.ctaSection}
-                {...getMotionProps("slideVertical", titleIntersected.current, {delay: .4})}
+                {...getMotionProps("slideVertical", titleIntersected.current, {delay: .24})}
                 >
                     {ctaSection}
                 </motion.div>

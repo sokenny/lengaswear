@@ -20,7 +20,7 @@ const Button:React.FC<ButtonProps> = ({onClick, theme, children, active=true, lo
             <>
                 <div style={{opacity: 0}}>{children}</div>
                 <div style={{position: "absolute"}}>
-                    <Spinner color="white" /> 
+                    <Spinner color="cream" /> 
                 </div> 
             </>
             : 

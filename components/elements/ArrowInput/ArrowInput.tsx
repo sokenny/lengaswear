@@ -12,7 +12,7 @@ const ArrowInput:React.FC<{
     valid?:boolean
 }> = ({value, onChange, type="text", placeholder="", loading=false, inForm=false, valid=true}) => {
     
-    const Arrow = <div>{arrow(25, "gray")}</div> 
+    const Arrow = arrow(16, "current")
     
     return (
         <div className={styles.ArrowInput}>

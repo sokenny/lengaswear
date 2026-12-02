@@ -1,6 +1,6 @@
 import { ProductType } from 'types';
 import { motion } from 'framer-motion';
-import { formatNumber, getMotionProps, capitalize, useIsMobile } from '@/utils/index';
+import { formatNumber, getMotionProps, motionTransition, capitalize, useIsMobile, accent } from '@/utils/index';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './ProductCategory.module.scss';
@@ -18,9 +18,9 @@ const ProductCategory:React.FC<ProductCategoryProps> = ({title, description, pro
                 <main>
                     <div className={styles.header}>
                         <motion.h1 {...getMotionProps("slideVertical")}>
-                            {title}
+                            {accent(title)}
                         </motion.h1>
-                        <motion.h2 {...getMotionProps("slideVertical", true, {duration: 1.2})}>
+                        <motion.h2 {...getMotionProps("slideVertical", true, {delay: .12})}>
                             {description}
                         </motion.h2>
                     </div>
@@ -30,7 +30,7 @@ const ProductCategory:React.FC<ProductCategoryProps> = ({title, description, pro
                         {products.map((product, i)=>
                             <motion.div 
                             key={product.name}
-                            {...getMotionProps("slideVertical", true, {duration: 1.2, delay: (i) * .1})}
+                            {...getMotionProps("stagger", true, {index: i, delay: .2})}
                             >
                                 <ProductItem product={product} />
                             </motion.div>
@@ -57,8 +57,9 @@ const ProductItem:React.FC<ProductItemProps> = ({product}) => {
                     <div className={styles.ProductItem__image}>
                         <Image src={`/${product.category}/${product.name}/thumbnail.webp`} fill style={{ objectFit: "cover" }} alt={product.name} />
                     </div>
-                    <div>
+                    <div className={styles.ProductItem__label}>
                         <h3>{capitalize(product.name)}</h3>
+                        <span className={styles.rule} />
                         {product.price === product.sellingPrice ? 
                         <div className={styles.price}>${formatNumber(product.price)}</div>
                         :
@@ -71,12 +72,12 @@ const ProductItem:React.FC<ProductItemProps> = ({product}) => {
                                 className={styles.lineThrough} 
                                 initial={{width: 0}}
                                 animate={{width: isMobile ? 50 : 60}}
-                                transition={{duration: .5, delay: .35, ease: "circIn"}}
+                                transition={motionTransition("base", {delay: .5})}
                                 />
                             </div>
                             <motion.div 
                             className={styles.sellingPrice}
-                            {...getMotionProps("slideVertical", true, {value:-10, delay: .7, duration: .5})}
+                            {...getMotionProps("slideVertical", true, {value:-10, delay: .8, duration: .6})}
                             >
                                 ${formatNumber(product.sellingPrice)}
                             </motion.div>

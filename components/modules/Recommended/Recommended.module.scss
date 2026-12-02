@@ -3,17 +3,15 @@
 .Recommended{
 
     >div:first-child{
-        padding: 0 $pxs3;
-        margin-bottom: $pxs3;
+        margin-bottom: 40px;
 
         @include mobile{
-            padding-left: $pxs2;
+            padding-left: 12px;
+            margin-bottom: 24px;
         }
         
         h2{
-            font-family: Silk Serif;
-            font-size: $fs3;
-            font-weight: 400;
+            font-size: $fs-h2;
 
             @include mobile{
                 font-size: $fs2;
@@ -23,10 +21,16 @@
 
     >.recommendeds{
         display: flex;
-        justify-content: space-between;
+        gap: 20px;
+
+        @include mobile{
+            gap: 8px;
+        }
 
         .item{
             cursor: pointer;
+            min-width: 0;
+            flex: 36 1 0;
 
             >a{
                 display: block;
@@ -44,21 +48,17 @@
         }
 
         .item:nth-child(1){
-            width: 36%;
-
             @include mobile{
-                width: 60%;
+                flex-grow: 60;
             }
         }
         .item:nth-child(2){
-            width: 36%;
-
             @include mobile{
-                width: 38%;
+                flex-grow: 38;
             }
         }
         .item:nth-child(3){
-            width: 25%;
+            flex-grow: 25;
 
             @include mobile{
                 display: none;
@@ -67,18 +67,22 @@
     }
 
     .image{
+        @include frame($radius-md);
+        @include hover-zoom;
         position: relative;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
         background-color: color(w2);
-        border: 1px solid rgba(0,0,0,0.1);
+
+        @include mobile{
+            border-radius: $radius-sm;
+        }
     }
 
     .info{
+        padding: 0 4px;
 
         >h3{
-            font-family: Silk Serif;   
             font-size: $fs2;
-            font-weight: 400;
         }
         >div{
             color: color(g1); 

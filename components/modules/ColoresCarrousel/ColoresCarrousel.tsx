@@ -1,6 +1,7 @@
 
 import { useRef, useEffect } from "react";
 import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
 import { useOnScreen } from "@/utils/index";
 import { ANIMATE_BREAKPOINT } from "@/utils/constants";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -17,13 +18,15 @@ const ColoresCarrousel:React.FC<{billetera:string, showPagination?:false}> = ({b
     const slides = ["frente","abierto","costado","detalle"].map((foto)=> `/billeteras/${billetera}/${foto}.webp`)
     const carrouselIntersecting = useOnScreen(carrouselRef, ANIMATE_BREAKPOINT) 
 
+    const reduceMotion = useReducedMotion();
+
     useEffect(()=>{
-        if(carrouselIntersecting) {
+        if(carrouselIntersecting && !reduceMotion) {
             swiperRef.current?.autoplay?.start()
         }else{
             swiperRef.current?.autoplay?.stop()
         }
-    }, [carrouselIntersecting])
+    }, [carrouselIntersecting, reduceMotion])
 
     return (
         <div className={`${styles.ColoresCarrousel}`} ref={carrouselRef}>

@@ -4,8 +4,8 @@ import { getProductPaths, getProduct } from '@/utils/db';
 import { GetStaticPaths, GetStaticProps } from 'next'
 import { useAppContext } from "contexts/AppContext";
 import { ANIMATE_BREAKPOINT } from '@/utils/constants';
-import { capitalize, colors as utilityColors, scrollTo, useIsMobile, useOnScreen, getMotionProps } from '@/utils/index'
-import { WalletHTML }  from '@/utils/wallet'
+import { capitalize, colors as utilityColors, scrollTo, useIsMobile, useOnScreen, getMotionProps, motionTransition, accent } from '@/utils/index'
+import WalletDiagram from '@/components/elements/SpecDiagram/WalletDiagram'
 import { useRouter } from 'next/router'
 import { ParsedUrlQuery } from 'querystring'
 import { motion, AnimatePresence } from 'framer-motion';
@@ -43,7 +43,7 @@ const Billetera:NextPageAugmented<{billetera: ProductType}> = ({billetera}) => {
             <TopProductSection imgs={imgs} product={billetera} onCtaIntersect={(isIntersecting)=>setShowFixedCta(!isIntersecting)} addToCart={addThisToCart} onViewSpecs={()=>scrollTo(specsRef, -100)} />
             <div className='container'>
                 <AssetAndText 
-                title="Una nueva forma de llevarlo todo" 
+                title="Una nueva forma de *llevarlo todo*" 
                 description="Ser feliz es simple, ser simple no tanto. Proponemos una billetera que viene a instaurar un andar más sencillo." 
                 asset={`/billeteras/billetera-en-uso.webp`} 
                 assetLeft={false} />
@@ -51,12 +51,12 @@ const Billetera:NextPageAugmented<{billetera: ProductType}> = ({billetera}) => {
             <CarrouselSection billetera={billetera.name} />
             <div className={`container ${styles.Billetera__containsCarrousel}`}>    
                 <AssetAndText 
-                title="Colores de la Patagonia" 
+                title="Colores de la *Patagonia*" 
                 description="Manteniéndonos dentro de la impronta Lengas lanzamos estos 3 colores que vienen a conectar con la Patagonia." 
                 asset={`/billeteras/simpleza.webp`} 
                 />
                 <AssetAndText 
-                title="Creado con propósito" 
+                title="Creado con *propósito*" 
                 description="Creemos en un consumo responsable, esto nos lleva a crear con propósito. Este taquito de madera lenga no solo es el responsable de hacer llegar tu billetera en perfectas condiciones. También viene a dar un toque único dentro de tu hogar." 
                 asset={<PropositoCarrousel />} 
                 assetLeft={false} 
@@ -95,25 +95,25 @@ const WalletSpecs:React.FC = () => {
         <section className={`${styles.WalletSpecs} ${rotate ? styles[`WalletSpecs-rotated`] : ''}`}>
             <motion.div
             {...getMotionProps("slideVertical", hasIntersected.current)}
-            transition={{duration: 1}}
             ref={containerRef}
             >
                 <motion.div 
                 className={styles.rotator}
                 onClick={isMobile ? ()=>{setRotate(!rotate), centerSection()} : undefined}
                 animate={rotate ? {height: "800px"} : {}}
-                transition={{duration: .5}}
+                transition={motionTransition("base")}
                 ref={rotatorRef}
                 >
                     <motion.div
                     animate={rotate ? {rotate: -90, width: "600px"} : {rotate: 0}}
-                    transition={{duration: .5}}
+                    transition={motionTransition("base")}
                     >
                         <motion.div 
                         style={{width: "100%"}}
                         animate={rotate ? {width: "600px"} : {}}
-                        dangerouslySetInnerHTML={{__html: WalletHTML}}
-                        />
+                        >
+                            <WalletDiagram active={hasIntersected.current} rotated={rotate} />
+                        </motion.div>
                     </motion.div>
                 </motion.div>
             </motion.div>
@@ -150,10 +150,10 @@ const CarrouselSection:React.FC<{billetera:string}> = ({billetera}) => {
                     ref={titleRef}
                     {...getMotionProps("slideVertical", hasIntersected.current)}
                     >
-                        Lo que nos define son nuestras elecciones
+                        {accent("Lo que nos define son nuestras *elecciones*")}
                     </motion.h3>
                     <motion.p
-                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .2})}
+                    {...getMotionProps("slideVertical", hasIntersected.current, {delay: .12})}
                     >
                         Hicimos billeteras que se ajusten a distintas estilos de vida. Deslizá para descubrir cuál es la indicada para vos.
                     </motion.p>
@@ -162,7 +162,7 @@ const CarrouselSection:React.FC<{billetera:string}> = ({billetera}) => {
                             {colors.map((color, i)=>
                                 <motion.div 
                                 className={`${styles.color} ${styles[`color-${color?.toLocaleLowerCase()}`]} ${billetera?.toLocaleLowerCase() === color?.toLocaleLowerCase() ? styles[`color-selected`] : ''}`} 
-                                {...getMotionProps("slideVertical", hasIntersected.current, {delay: .1 + (.2 * i), duration: .75})}
+                                {...getMotionProps("stagger", hasIntersected.current, {index: i, delay: .25})}
                                 onMouseEnter={()=>setHoveringOn(color)}
                                 onMouseLeave={()=>setHoveringOn("")}
                                 onClick={()=>{
@@ -181,10 +181,10 @@ const CarrouselSection:React.FC<{billetera:string}> = ({billetera}) => {
                             <div>
                                 <AnimatePresence>
                                 {transitioning() &&
-                                <motion.div initial={{y: -30}} animate={{y: -5}}>{hoveringOn}</motion.div>
+                                <motion.div initial={{y: -30}} animate={{y: -5}} transition={motionTransition("fast")}>{hoveringOn}</motion.div>
                                 }
                                 </AnimatePresence>
-                                <motion.div animate={transitioning() ? {y: 20, opacity: .3} : {y: 0}}>{capitalize(billetera)}</motion.div>
+                                <motion.div animate={transitioning() ? {y: 20, opacity: .3} : {y: 0, opacity: 1}} transition={motionTransition("fast")}>{capitalize(billetera)}</motion.div>
                             </div>
                         </div>
                     </div>

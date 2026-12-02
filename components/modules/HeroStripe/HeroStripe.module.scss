@@ -1,38 +1,47 @@
 @import '../../../styles/variables';
 
 .HeroStripe{
-    padding: var(--sp1);
-    color: white;
+    position: relative;
+    isolation: isolate;
+    padding: 168px var(--side);
+    color: color(w1);
+    background-color: color(b1);
     background-size: cover;
     background-position: center;
-    padding-top: 120px;
-    padding-bottom: 120px;
 
     @include mobile {
-        padding: 120px 60px;
+        padding: 112px 28px;
+    }
+
+    // darkens the photo so the block reads as a dark section
+    &::before{
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, ink(.86) 0%, ink(.55) 55%, ink(.35) 100%);
     }
 
     >div{
         h3{
-            font-size: $fs3;
-            margin-bottom: $pxs1;
-            font-weight: 300;
-
-            @include mobile{
-                font-size: $fs2;
-            }
+            font-size: $fs-h1;
+            margin-bottom: 20px;
         }
         p{
-            max-width: 400px;
-            color: white;
+            max-width: 440px;
+            color: cream(.82);
             margin-bottom: $pxs2;
         }
         .ctaContainer{
-            min-height: 25px;
+            min-height: 42px;
         }
     }
 
     .extraText{
         margin-bottom: 0;
+
+        a{
+            color: color(gold);
+        }
     }
 }

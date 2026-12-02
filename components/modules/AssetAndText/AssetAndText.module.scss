@@ -20,36 +20,36 @@
 
         @include mobile{
             width: 100%;
-            padding: $pxs3 $pxs2;
+            padding: 40px 20px $pxs3;
         }
 
         h3{
-            margin-bottom: $pxs1;
-            font-size: $fs3;
-            font-weight: 400;
-            max-width: 400px;
-
-            @include mobile{
-                font-size: $fs2;
-            }
+            margin-bottom: 20px;
+            font-size: $fs-h2;
+            max-width: 460px;
         }
 
         p{
-            max-width: 300px;
+            max-width: 340px;
         }
 
         .ctaSection{
-            margin-top: $pxs3;
+            margin-top: 48px;
             color: color(g1);
             font-weight: 300;
+
+            @include mobile{
+                margin-top: $pxs2;
+            }
         }
 
     }
 
     .asset{
+        @include frame;
+        background-color: color(w2);
         height: 760px;
         min-width: 600px;
-        overflow: hidden;
         position: relative;
         display: flex;
         align-items: center;
@@ -58,9 +58,11 @@
             height: 400px;
             min-width: auto;
             width: -webkit-fill-available;
+            border-radius: $radius-md;
         }
 
         .imgContainer{
+            @include hover-zoom(1.04);
             position: relative;
             width: 100%;
             height: 100%;
@@ -87,7 +89,10 @@
 
 .AssetAndText.AssetAndText-complexAsset{
 
+    // videos, carousels and product cut-outs bring their own frame
     .asset{
+        border-radius: 0;
+        background-color: transparent;
 
         @include mobile{
             height: auto;

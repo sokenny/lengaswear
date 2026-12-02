@@ -10,7 +10,7 @@
 
     .image{
         min-width: 400px;
-        background-color: gray;
+        background-color: color(w2);
         position: relative;
     }
 
@@ -18,22 +18,28 @@
         padding: $pxs3;
 
         @include mobile{
-            padding: $pxs2;
+            padding: 40px 28px;
         }
 
         .header{
             margin-bottom: $pxs2;
 
             >div:first-child{
-                font-size: $fs3;
-                font-family: Silk Serif;
+                font-family: 'Silk Serif';
+                font-weight: 300;
+                font-size: $fs-h2;
+                line-height: 1.15;
+                letter-spacing: -.01em;
+                margin-bottom: 14px;
 
                 @include mobile{
-                    font-size: $fs2;
+                    font-size: 28px;
                 }
 
                 span{
+                    font-style: italic;
                     color: color(gold);
+                    line-height: inherit;
                 }
             }
             p{
@@ -53,14 +59,14 @@
             }
 
             >div:first-child{
-                margin-bottom: $pxs1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 20px;
 
-                input:first-child{
-                    margin-right: $pxs1;
-
-                    @include mobile{
-                        margin-right: 0;
-                    }
+                input{
+                    flex: 1;
+                    min-width: 200px;
                 }
             }
 
@@ -74,8 +80,8 @@
 
     .hint{
         color: color(gold);
-        font-size: 1rem;
-        margin-top: 8px;
+        font-size: 14px;
+        margin-top: 10px;
 
         @include mobile{
             text-align: center;

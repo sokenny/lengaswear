@@ -4,33 +4,49 @@
     width: 100%;
 }
 
+// Shared look of the floating bar once the page has scrolled
+@mixin bar-solid {
+    background-color: ink(.78);
+    border-color: cream(.1);
+    box-shadow: 0 14px 40px ink(.22);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+}
+
+@mixin bar-transition {
+    transition: background-color $dur-base $ease, border-color $dur-base $ease, box-shadow $dur-base $ease;
+}
+
 .StatusBar{
     position: absolute;
-    bottom: 0;
+    top: calc(100% + 8px);
     left: 0;
-    transform: translateY(120%);
     width: 100%;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
 
     >div{
-        width: 100%;
-        background-color: rgba(188, 140, 62, .8);
-        background-color: rgba(0, 0, 0, .7);
-        display: flex;
-        justify-content: center;
-        padding: 5px;
-        color: white;
-        text-transform: uppercase;
-        font-size: .8rem;
-        border: 1px solid rgba(255,255,255,0.25);
+        @include overline;
+        font-size: 11px;
+        background-color: ink(.78);
+        border: 1px solid cream(.12);
+        border-radius: $radius-pill;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        padding: 7px 20px;
+        color: color(w1);
+        text-align: center;
 
         @include mobile{
-            font-size: .65rem;
-            text-align: center;
-            padding: 5px 24px;
+            font-size: 10px;
+            border-radius: $radius-md;
+            padding: 7px 16px;
         }
 
         .message{
             span{
+                color: color(gold);
                 font-weight: 600;
             }
         }
@@ -38,217 +54,239 @@
 }
 
 .DesktopNav{
-    color: white;
+    color: color(w1);
     position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    padding: 14px var(--side) 0;
     z-index: 4;
+    pointer-events: none;
 
     @include mobile{
         display: none;
     }
 
     >div{
-        transition: .2s;
+        @include bar-transition;
+        pointer-events: auto;
+        position: relative;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: var(--sp1);
-        padding-bottom: 5px;
-        padding-top: 5px;
-        margin: 5px;
+        padding: 8px 12px 8px 26px;
+        border-radius: $radius-pill;
         border: 1px solid transparent;
     }
 
     >div>div{
         display: flex;
+        align-items: center;
     }
 
     ul{
         display: flex;
         align-items: center;
+        gap: 4px;
+        margin: 0;
 
         a{
-            margin-right: $pxs3;
             font-family: Manrope;
             font-weight: 400;
+            font-size: 15px;
         }
 
-        a:last-child{
-            margin-right: 0;
-        }
-
-        .tab-active{
-            color: color(gold);
+        li{
+            display: flex;
+            align-items: center;
+            padding: 9px 18px;
+            border-radius: $radius-pill;
+            color: cream(.85);
+            transition: background-color $dur-fast $ease, color $dur-fast $ease;
         }
 
         li:hover{
-            color: color(gold);
+            background-color: cream(.1);
+            color: color(w1);
             cursor: pointer;
+        }
+
+        .tab-active, .tab-active:hover{
+            background-color: color(w1);
+            color: color(b1);
         }
     }
 
     .DesktopNav__logo{
         display: flex;
         align-items: center;
-        margin-right: $pxs4;
+        margin-right: 36px;
         cursor: pointer;
 
+        a{
+            display: flex;
+        }
+
         img{
-            filter: brightness(1) invert(1);
+            filter: invert(1);
         }
     }
 
     .DesktopNav__cart{
         position: relative;
+        display: flex;
 
         >div:first-child{
             position: absolute;
             top: -15px;
-            right: -15px;
+            right: -17px;
             z-index: 1;
-            transform: scale(.85);
+            transform: scale(.8);
+        }
+
+        >span{
+            display: flex;
+            transition: filter $dur-fast $ease;
         }
     }
 
+    .tab-active .DesktopNav__cart > span{
+        filter: brightness(.12);
+    }
 }
 
 .Nav-scrolled .DesktopNav{
     >div{
-        color: color(b1);
-        background-color: rgba(255,255,255,0.95);
-        border-color: rgba(0,0,0,0.1);
-        backdrop-filter: blur(5px);
-    }
-    .DesktopNav__logo{
-        img{
-            filter: invert(.2);
-        }
-    }
-    .DesktopNav__cart{
-        >span{
-            filter: brightness(0.2);
-        }
+        @include bar-solid;
     }
 }
 
 .MobileNav{
     position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    color: white;
+    padding: 10px 10px 0;
+    color: color(w1);
     z-index: 4;
     display: none;
+    pointer-events: none;
 
     @include mobile{
         display: block;
     }
     
-    >div{
+    >div:first-child{
+        @include bar-transition;
+        pointer-events: auto;
         display: flex;
         justify-content: space-between;
-        padding: var(--sp1);
-        padding: 15px;
+        align-items: center;
+        padding: 13px 18px;
         position: relative;
-        margin: 3px;
+        z-index: 2;
+        border-radius: $radius-pill;
         border: 1px solid transparent;
-        transition: .2s;
+
+        .MobileNav__hamburger{
+            display: flex;
+            cursor: pointer;
+        }
         
         .MobileNav__logo{
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            filter: brightness(1) invert(1);
+            display: flex;
+
+            a{
+                display: flex;
+            }
             
             img{
-                height: 30px;
+                height: 28px;
+                filter: invert(1);
             }
         }
     }
 
     .MobileNav__dropDown{
-        padding: 52px;
-        background-color: white;
-        backdrop-filter: blur(5px);
+        pointer-events: auto;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        padding: 120px 32px 40px;
+        background-color: ink(.96);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        overflow-y: auto;
+        display: flex;
 
         >div{
-            color: color(g1);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
             ul{
-                margin-bottom: $pxs2;
+                margin: 0 0 $pxs2 0;
+
+                li{
+                    font-family: 'Silk Serif';
+                    font-weight: 300;
+                    font-size: 44px;
+                    line-height: 1.15;
+                    letter-spacing: -.01em;
+                    color: color(w1);
+                    padding: 16px 0;
+                    border-bottom: 1px solid cream(.12);
+                }
 
                 .tab-active{
                     color: color(gold);
-                }
-
-                li{
-                    border-bottom: 1px solid color(g1);
-                    padding: 12px 0;
-                    transition: .2s;
-                }
-                li:last-child{
-                    border-bottom: none;
-                }
-                li:hover{
-                    color: black;
+                    font-style: italic;
                 }
             }
-            >div{
+
+            >a>div{
                 width: 100%;
                 font-size: 14px;
                 text-align: center;
+                color: color(w1);
+                padding: 15px 20px;
+                border: 1px solid cream(.22);
+                border-radius: $radius-pill;
             }
         }
     }
 }
 
 .Nav-scrolled .MobileNav{
-    
-    >div{
-        color: color(b1);
-        background-color: rgba(255,255,255,0.95);
-        border-color: rgba(0,0,0,0.1);
-        // backdrop-filter: blur(5px);
-    }
-
-    .MobileNav__logo img, .MobileNav__hamburger{
-        filter: invert(.8);
+    >div:first-child{
+        @include bar-solid;
     }
 }
 
-.MobileNav-isOpen{
+.MobileNav.MobileNav-isOpen{
     height: 100vh;
-}
+    pointer-events: auto;
 
-.Nav-scrolledBottom .MobileNav{
-    transition: .5s;
-
-    >div{
-        transition: .5s;
+    >div:first-child{
         background-color: transparent;
-        border: transparent;
-    }
-
-    .MobileNav__hamburger, .MobileNav__cart{
-        transition: .5s;
-        opacity: 0;
-    }
-
-    .MobileNav__logo img{
-        filter: invert(0);
+        border-color: transparent;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
 }
 
 .Nav [data-component="StatusBar"]{
-    transition: .25s;
+    transition: opacity $dur-fast $ease;
 }
 
 .Nav-scrolledBottom [data-component="StatusBar"]{
     @include mobile{
         opacity: 0;
-    }
-}
-
-.Nav-scrolledBottom.Nav-whiteFooter .MobileNav{
-    .MobileNav__logo img{
-        filter: invert(0.8);
     }
 }
 
@@ -262,7 +300,8 @@
     justify-content: center;
     font-size: 12px;
     font-weight: 600;
-    color: white;
+    letter-spacing: 0;
+    color: color(w1);
     position: relative;
 
     >div{
