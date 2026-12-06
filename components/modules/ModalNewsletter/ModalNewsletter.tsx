@@ -51,7 +51,7 @@ const ModalNewsletter:React.FC = () => {
         <div className={styles.ModalNewsletter}>
             {!isMobile &&
             <div className={styles.image}>
-                <Image src="/modal-newsletter.webp" fill style={{ objectFit: "cover" }} priority alt="" />
+                <Image src="/modal-newsletter.webp" fill sizes="400px" style={{ objectFit: "cover" }} priority alt="" />
             </div>
             }
             <div className={styles.text}>

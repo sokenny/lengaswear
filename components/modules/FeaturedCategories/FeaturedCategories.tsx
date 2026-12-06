@@ -13,12 +13,12 @@ const FeaturedCategories:React.FC = () => {
         <section className={styles.FeaturedCategories}>
             <Link href="/relojes">
             <div className={styles.posterContainer}>
-                <CategoryPoster title="Inspirados en la *Patagonia*" image="/categoria-relojes.webp" cta="VER RELOJES" href="/relojes" />
+                <CategoryPoster title="Inspirados en la *Patagonia*" image="/categoria-relojes.webp" cta="VER RELOJES" href="/relojes" sizes="(max-width: 800px) 100vw, 60vw" />
             </div>
             </Link>
             <Link href="/billeteras">
             <div className={styles.posterContainer}>
-                <CategoryPoster title="Descubrí lo *nuevo*" image="/categoria-billeteras.webp" cta="VER BILLETERAS" href="/billeteras" />
+                <CategoryPoster title="Descubrí lo *nuevo*" image="/categoria-billeteras.webp" cta="VER BILLETERAS" href="/billeteras" sizes="(max-width: 800px) 100vw, 40vw" />
             </div>
             </Link>
         </section>
@@ -29,10 +29,12 @@ type CategoryPosterProps = {
     image: string,
     title: string,
     cta: string,
-    href: string
+    href: string,
+    // how wide the poster is on screen, so the browser downloads a photo of that size
+    sizes: string
 }
 
-const CategoryPoster:React.FC<CategoryPosterProps> = ({image, title, cta, href}) => {
+const CategoryPoster:React.FC<CategoryPosterProps> = ({image, title, cta, href, sizes}) => {
     
     const isMobile = useIsMobile();
     const textRef = useRef<HTMLDivElement>(null);
@@ -76,7 +78,7 @@ const CategoryPoster:React.FC<CategoryPosterProps> = ({image, title, cta, href})
             style={{x: parallax.x, y: parallax.y}}
             >
                 <div>
-                    <Image src={image} fill style={{ objectFit: "cover" }} alt={plain(title)} />
+                    <Image src={image} fill sizes={sizes} style={{ objectFit: "cover" }} alt={plain(title)} />
                 </div>
             </motion.div>
 

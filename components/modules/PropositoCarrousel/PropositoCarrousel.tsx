@@ -38,7 +38,7 @@ const PropositoCarrousel:React.FC = () => {
         className="CarrouselSection">
             {slides.map((slide, i)=>
                 <SwiperSlide key={i}>
-                    <Image src={`/billeteras/${slide}.webp`} height={700} width={522} alt={slide}  />
+                    <Image src={`/billeteras/${slide}.webp`} height={700} width={522} sizes="(max-width: 800px) 80vw, 522px" alt={slide}  />
                 </SwiperSlide>
             )}
         </Swiper>

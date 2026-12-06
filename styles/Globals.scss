@@ -1,28 +1,7 @@
 @import './variables';
 
-@font-face {
-  font-family: 'Silk Serif';
-  src: url('/fonts/SilkSerif/Silk Serif Light.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Silk Serif';
-  src: url('/fonts/SilkSerif/Silk Serif Light Italic.otf') format('opentype');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Silk Serif';
-  src: url('/fonts/SilkSerif/Silk Serif Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+// Fonts are loaded with next/font in pages/_app.tsx, which also defines
+// --font-manrope (text) and --font-silk (titles) on :root.
 
 :root {
   --side: 5vw;
@@ -47,7 +26,7 @@ body {
   padding: 0;
   margin: 0;
   overflow-x: hidden;
-  font-family: Manrope;
+  font-family: var(--font-manrope);
   letter-spacing: .02em;
   background-color: color(w1);
   color: color(b1);
@@ -82,7 +61,7 @@ ul {
 
 h1, h2, h3{
   margin: 0;
-  font-family: 'Silk Serif';
+  font-family: var(--font-silk);
   font-weight: 300;
   letter-spacing: -.01em;
   line-height: 1.12;
@@ -111,7 +90,7 @@ h3{
 
 p{
   margin: 0;
-  font-family: Manrope;
+  font-family: var(--font-manrope);
   color: color(g1);
   font-weight: 300;
 }
@@ -121,7 +100,7 @@ input{
 }
 
 button{
-  font-family: Manrope;
+  font-family: var(--font-manrope);
   letter-spacing: inherit;
 }
 

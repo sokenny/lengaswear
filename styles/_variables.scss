@@ -107,16 +107,61 @@ $bigDesktop: 1600px;
     }
 }
 
+// Entrance for content that is on screen when the page loads. It runs in CSS, so the
+// content shows up with the first paint instead of waiting for JavaScript.
+// Matches getMotionProps("slideVertical") in utils/index.tsx. With reduced motion it only fades.
+// Include `enter-keyframes` once at the top of every stylesheet that uses `enter`.
+@mixin enter-keyframes {
+    @keyframes enter-rise {
+        from {
+            opacity: 0;
+            transform: translateY(var(--enter-y, 30px));
+        }
+    }
+
+    @keyframes enter-fade {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes enter-slide {
+        from {
+            transform: translateY(var(--enter-y, 30px));
+        }
+    }
+}
+
+@mixin enter ($delay: 0s, $distance: 30px, $duration: $dur-slow) {
+    animation: enter-fade $duration $ease $delay backwards;
+
+    @include motion {
+        --enter-y: #{$distance};
+        animation-name: enter-rise;
+    }
+}
+
+// Same movement as `enter` without the fade. Use it on the largest thing on screen
+// (the home title, the category photos): browsers only count content as shown once it is
+// painted with some opacity, so fading it in from zero makes the page measure slower
+// (Largest Contentful Paint waits for the fade). With reduced motion it does nothing.
+@mixin enter-slide ($delay: 0s, $distance: 30px, $duration: $dur-slow) {
+    @include motion {
+        --enter-y: #{$distance};
+        animation: enter-slide $duration $ease $delay backwards;
+    }
+}
+
 // headings that should read as regular text instead of serif titles
 @mixin body-text {
-    font-family: Manrope;
+    font-family: var(--font-manrope);
     letter-spacing: .02em;
     line-height: 1.5;
 }
 
 // small uppercase label with wide tracking
 @mixin overline {
-    font-family: Manrope;
+    font-family: var(--font-manrope);
     font-size: 12px;
     font-weight: 500;
     letter-spacing: .18em;

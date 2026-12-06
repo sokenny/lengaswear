@@ -1,5 +1,7 @@
 @import '../../../styles/variables';
 
+@include enter-keyframes;
+
 $gallery-gap: 12px;
 $gallery-gap-mobile: 8px;
 
@@ -55,6 +57,7 @@ $gallery-gap-mobile: 8px;
             right: 24px;
             z-index: 2;
             color: color(w1);
+            @include enter;
 
             .TopProductSection__namePrice{
                 margin-bottom: 8px;
@@ -219,6 +222,11 @@ $gallery-gap-mobile: 8px;
             background-color: color(w2);
             color: color(g1);
 
+            // name, price and button of the purchase card
+            .TopProductSection__enter{
+                @include enter;
+            }
+
             h1{
                 font-size: clamp(38px, 3.6vw, 52px);
                 text-transform: capitalize;
@@ -227,7 +235,7 @@ $gallery-gap-mobile: 8px;
             }
 
             .TopProductSection__description{
-                font-family: Manrope;
+                font-family: var(--font-manrope);
                 color: color(g1);
                 margin-bottom: 20px;
             }
@@ -250,7 +258,7 @@ $gallery-gap-mobile: 8px;
                 font-size: $fs2;
                 color: color(gold);
                 font-weight: 600;
-                font-family: Manrope;
+                font-family: var(--font-manrope);
                 margin-bottom: 18px;
             }
             
@@ -301,9 +309,11 @@ $gallery-gap-mobile: 8px;
     border-top: 1px solid ink(.1);
     font-size: 14px;
 
+    // each line sets its own delay inline, so they come in one after another
     .PurchaseInfo__item{
         display: flex;
         align-items: center;
+        @include enter(.3s, 24px);
 
         >div:first-child{
             display: flex;

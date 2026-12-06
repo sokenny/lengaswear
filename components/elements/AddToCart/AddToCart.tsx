@@ -14,6 +14,9 @@ const AddToCart:React.FC<{onClick: ()=>boolean, product:string}> = ({onClick, pr
     const router = useRouter();
     const [cta, setCta] = useState<string>(AGREGAR)
     const [animate, setAnimate] = useState<boolean>(false)
+    // The label only animates when it changes. On page load it is already in place,
+    // so the button is readable before JavaScript runs.
+    const [labelChanged, setLabelChanged] = useState<boolean>(false)
     const hasAdded = cta === AGREGADO 
     const { setModal } = useAppContext();
 
@@ -22,6 +25,7 @@ const AddToCart:React.FC<{onClick: ()=>boolean, product:string}> = ({onClick, pr
             router.push('/carrito')
         }else{
             if(onClick()){
+                setLabelChanged(true)
                 setAnimate(true)
             }else{
                 setModal(<ModalWaitingList product={product} />)
@@ -60,7 +64,7 @@ const AddToCart:React.FC<{onClick: ()=>boolean, product:string}> = ({onClick, pr
             ></motion.div>
             <motion.div 
             key={cta}
-            initial={{y: -6, opacity: 0}}
+            initial={labelChanged ? {y: -6, opacity: 0} : false}
             animate={{y: 0, opacity: 1}}
             transition={motionTransition("fast")}
             className={styles.cta}

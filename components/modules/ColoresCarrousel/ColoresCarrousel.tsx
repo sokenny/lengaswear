@@ -11,7 +11,9 @@ import "swiper/css";
 import "swiper/css/pagination"
 import styles from './ColoresCarrousel.module.scss';
 
-const ColoresCarrousel:React.FC<{billetera:string, showPagination?:false}> = ({billetera, showPagination=false}) => {
+// `aboveTheFold` is for the carousel that opens the wallet pages: its first photo is the
+// largest thing on screen when the page loads, so it should not wait to be lazy loaded.
+const ColoresCarrousel:React.FC<{billetera:string, showPagination?:false, aboveTheFold?:boolean}> = ({billetera, showPagination=false, aboveTheFold=false}) => {
     
     const carrouselRef =  useRef<any>(null)
     const swiperRef = useRef<SwiperClass | null>(null)
@@ -41,7 +43,15 @@ const ColoresCarrousel:React.FC<{billetera:string, showPagination?:false}> = ({b
             className="noPagination ColoresCarrousel">
                 {slides.map((slide, i)=>
                     <SwiperSlide key={i}>
-                        <Image src={slide} height={600} width={522} alt={billetera} />
+                        <Image 
+                        src={slide} 
+                        height={600} 
+                        width={522} 
+                        sizes="(max-width: 620px) 84vw, 522px"
+                        loading={aboveTheFold && i === 0 ? "eager" : "lazy"}
+                        fetchPriority={aboveTheFold && i === 0 ? "high" : "auto"}
+                        alt={billetera} 
+                        />
                     </SwiperSlide>
                 )}
             </Swiper>

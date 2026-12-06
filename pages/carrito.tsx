@@ -344,7 +344,7 @@ const ProductRow:React.FC<{prdName:string, qty:number}> = ({prdName, qty}) => {
             <div className={styles.desktop}>
                 <div className={styles.image}>
                     <Link href={`/${product.category}/${product.name}`}>
-                        <Image src={thumbnailSrc} fill style={{ objectFit: "cover" }} alt={product.name} />
+                        <Image src={thumbnailSrc} fill sizes="100px" style={{ objectFit: "cover" }} alt={product.name} />
                     </Link>
                 </div>
                 <div className={styles.name}>
@@ -375,7 +375,7 @@ const ProductRow:React.FC<{prdName:string, qty:number}> = ({prdName, qty}) => {
             <div className={styles.mobile}>
                 <div className={styles.image}>
                     <Link href={`/${product.category}/${product.name}`}>
-                        <Image src={thumbnailSrc} fill style={{ objectFit: "cover" }} alt={product.name} />
+                        <Image src={thumbnailSrc} fill sizes="100px" style={{ objectFit: "cover" }} alt={product.name} />
                     </Link>
                 </div>
                 <div className={styles.cols}>

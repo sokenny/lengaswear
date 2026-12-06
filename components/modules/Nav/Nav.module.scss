@@ -91,7 +91,7 @@
         margin: 0;
 
         a{
-            font-family: Manrope;
+            font-family: var(--font-manrope);
             font-weight: 400;
             font-size: 15px;
         }
@@ -232,7 +232,7 @@
                 margin: 0 0 $pxs2 0;
 
                 li{
-                    font-family: 'Silk Serif';
+                    font-family: var(--font-silk);
                     font-weight: 300;
                     font-size: 44px;
                     line-height: 1.15;

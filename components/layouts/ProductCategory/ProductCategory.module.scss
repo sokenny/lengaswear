@@ -1,5 +1,7 @@
 @import '../../../styles/variables';
 
+@include enter-keyframes;
+
 .ProductCategory{
     padding: var(--sp1);
     padding-top: var(--pt1);
@@ -16,6 +18,7 @@
         h1{
             font-size: $fs-h1;
             margin-bottom: 18px;
+            @include enter;
 
             @include mobile{
                 margin-bottom: 12px;
@@ -28,6 +31,7 @@
             font-size: 16px;
             font-weight: 300;
             color: color(g1);
+            @include enter(.12s);
 
             @include mobile{
                 font-size: 14px;
@@ -46,6 +50,11 @@
             @include mobile{
                 gap: 8px;
                 margin-bottom: 0;
+            }
+
+            // each card sets its own delay inline, so they come in one after another
+            .item{
+                @include enter-slide(.2s, 24px);
             }
         }
     }

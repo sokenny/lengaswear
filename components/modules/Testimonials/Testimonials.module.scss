@@ -2,7 +2,7 @@
 
 .Testimonials{
     padding: 112px var(--side);
-    font-family: Manrope;
+    font-family: var(--font-manrope);
     background-color: color(w2);
 
     @include mobile{

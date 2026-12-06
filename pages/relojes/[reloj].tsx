@@ -84,7 +84,7 @@ const WatchPartAsset:React.FC<{img:string, baseScale?:number}> = ({img, baseScal
             style={{y: parallax.y, x: parallax.x}}
             whileHover={{scale: baseScale * 0.9}}
             >
-                <Image src={img} fill style={{ objectFit: "contain" }} alt="Watch part" />
+                <Image src={img} fill sizes={`(max-width: 800px) 100vw, ${450 * baseScale}px`} style={{ objectFit: "contain" }} alt="Watch part" />
             </motion.div>
         </div>
     )
@@ -191,7 +191,8 @@ const DisAssembly:React.FC<{reloj: string, hovering:string}> = ({reloj, hovering
                 transition={motionTransition("slow")}
                 key={material}
                 >
-                    <img src={getImg(material)} />
+                    {/* far down the page: lazy keeps these from loading ahead of the main photo */}
+                    <img src={getImg(material)} loading="lazy" />
                     <Tag hovering={hovering} material={material} />
                 </motion.div>
             )}

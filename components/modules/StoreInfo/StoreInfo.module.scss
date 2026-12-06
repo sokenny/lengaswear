@@ -50,7 +50,7 @@
     .item{
         display: flex;
         align-items: center;
-        font-family: Manrope;
+        font-family: var(--font-manrope);
         margin-bottom: 36px;
 
         @include mobile{

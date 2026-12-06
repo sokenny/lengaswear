@@ -36,7 +36,7 @@ const AssetAndText:React.FC<AssetAndTextProps> = ({title, description, asset, ct
                 {...getMotionProps("scaleIn", assetIntersected.current, {value: 1.15, duration: 1.4})}
                 className={styles.imgContainer}
                 >
-                    <Image src={asset} fill style={{ objectFit: "cover" }} alt={plain(title)} /> 
+                    <Image src={asset} fill sizes="(max-width: 800px) 100vw, (max-width: 1300px) 600px, 45vw" style={{ objectFit: "cover" }} alt={plain(title)} /> 
                 </motion.div>
                 : 
                 asset}

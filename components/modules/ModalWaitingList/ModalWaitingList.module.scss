@@ -13,7 +13,7 @@
         margin-bottom: $pxs2;
 
         >div:first-child{
-            font-family: 'Silk Serif';
+            font-family: var(--font-silk);
             font-weight: 300;
             font-size: $fs-h2;
             line-height: 1.15;

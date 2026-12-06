@@ -1,6 +1,6 @@
 import { ProductType } from 'types';
 import { motion } from 'framer-motion';
-import { formatNumber, getMotionProps, motionTransition, capitalize, useIsMobile, accent } from '@/utils/index';
+import { formatNumber, getMotionProps, motionTransition, capitalize, useIsMobile, accent, STAGGER } from '@/utils/index';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './ProductCategory.module.scss';
@@ -11,29 +11,33 @@ type ProductCategoryProps = {
     products: ProductType[]
 }
 
+// The title and the grid enter with CSS (see the stylesheet), so the page is readable
+// with the first paint instead of waiting for JavaScript.
 const ProductCategory:React.FC<ProductCategoryProps> = ({title, description, products}) => {
     return (
         <div className={styles.ProductCategory}>
             <div className={styles.container}>
                 <main>
                     <div className={styles.header}>
-                        <motion.h1 {...getMotionProps("slideVertical")}>
+                        <h1>
                             {accent(title)}
-                        </motion.h1>
-                        <motion.h2 {...getMotionProps("slideVertical", true, {delay: .12})}>
+                        </h1>
+                        <h2>
                             {description}
-                        </motion.h2>
+                        </h2>
                     </div>
                     <section 
                     className={styles.products}
                     >
                         {products.map((product, i)=>
-                            <motion.div 
+                            <div 
+                            className={styles.item}
+                            style={{animationDelay: `${.2 + i * STAGGER}s`}}
                             key={product.name}
-                            {...getMotionProps("stagger", true, {index: i, delay: .2})}
                             >
-                                <ProductItem product={product} />
-                            </motion.div>
+                                {/* the first row is on screen when the page loads */}
+                                <ProductItem product={product} aboveTheFold={i < 2} />
+                            </div>
                         )}
                     </section>
                 </main>
@@ -43,10 +47,11 @@ const ProductCategory:React.FC<ProductCategoryProps> = ({title, description, pro
 }
 
 type ProductItemProps = {
-    product: ProductType
+    product: ProductType,
+    aboveTheFold?: boolean
 }
 
-const ProductItem:React.FC<ProductItemProps> = ({product}) => {
+const ProductItem:React.FC<ProductItemProps> = ({product, aboveTheFold=false}) => {
 
     const isMobile = useIsMobile();
 
@@ -55,7 +60,15 @@ const ProductItem:React.FC<ProductItemProps> = ({product}) => {
                 <div className={styles.ProductItem}>
                     <div className={styles.ProductItem__overlay} />
                     <div className={styles.ProductItem__image}>
-                        <Image src={`/${product.category}/${product.name}/thumbnail.webp`} fill style={{ objectFit: "cover" }} alt={product.name} />
+                        <Image 
+                        src={`/${product.category}/${product.name}/thumbnail.webp`} 
+                        fill 
+                        sizes="50vw"
+                        loading={aboveTheFold ? "eager" : "lazy"}
+                        fetchPriority={aboveTheFold ? "high" : "auto"}
+                        style={{ objectFit: "cover" }} 
+                        alt={product.name} 
+                        />
                     </div>
                     <div className={styles.ProductItem__label}>
                         <h3>{capitalize(product.name)}</h3>

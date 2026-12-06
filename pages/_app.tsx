@@ -6,8 +6,28 @@ import smoothscroll from 'smoothscroll-polyfill';
 import TagManager from 'react-gtm-module';
 import { AppProvider } from 'contexts/AppContext';
 import { motionTransition } from '@/utils/index';
+import { Manrope } from 'next/font/google';
+import localFont from 'next/font/local';
 import type { AppProps } from 'next/app';
 import '../styles/Globals.scss';
+
+// Fonts are self-hosted and preloaded by next/font. The styles read them through
+// --font-manrope and --font-silk, defined on :root below.
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['200', '400', '500'],
+  display: 'swap',
+});
+
+// Titles only use the light weight, regular and italic.
+const silkSerif = localFont({
+  src: [
+    { path: '../styles/fonts/SilkSerif-Light.woff2', weight: '300', style: 'normal' },
+    { path: '../styles/fonts/SilkSerif-LightItalic.woff2', weight: '300', style: 'italic' },
+  ],
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
+});
 
 interface CustomAppProps extends Omit<AppProps, "Component"> {
   Component: AppProps["Component"] & { nav?: React.ReactNode, footer?: React.ReactNode };
@@ -68,6 +88,12 @@ function MyApp({ Component, pageProps }: CustomAppProps) {
 
   return (
     <MotionConfig reducedMotion="user" transition={motionTransition("base")}>
+      <style jsx global>{`
+        :root {
+          --font-manrope: ${manrope.style.fontFamily};
+          --font-silk: ${silkSerif.style.fontFamily};
+        }
+      `}</style>
       <AppProvider>
         <MainLayout nav={Component.nav} footer={Component.footer}>
           {/* popLayout saca del flujo a la página saliente: la nueva ocupa su lugar de inmediato

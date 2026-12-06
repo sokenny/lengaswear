@@ -1,6 +1,5 @@
 import { useRef, useState, useMemo, ReactNode, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { useScrollPosition, useOnScreen, useIsMobile, formatNumber, getMotionProps, specs, productPageCopy } from '@/utils/index'
+import { useScrollPosition, useOnScreen, useIsMobile, formatNumber, specs, productPageCopy, STAGGER } from '@/utils/index'
 import { returns, shipping, safePurchase, safe } from "@/utils/icons";
 import { ProductType, SpecType } from 'types';
 import Image from 'next/image';
@@ -44,23 +43,39 @@ const TopProductSection:React.FC<TopProductSectionProps> = ({imgs, product, onCt
         return (picOnScreen || scrollPosition > lockAt) && lockAt !== 0
     }
 
+    // The gallery is full width on phones and half the page on desktop.
+    const gallerySizes = "(max-width: 800px) 100vw, 50vw";
+
     return (
             <section className={styles.TopProductSection}>
                 <div className={styles.TopProductSection__gallery}>
                     {product.category === 'billeteras' &&
                     <div className={styles.TopProductSection__carousel}>
-                        <ColoresCarrousel billetera={product.name} />
+                        <ColoresCarrousel billetera={product.name} aboveTheFold />
                     </div>
                     }
-                    {imgs.slice(product.category === 'billeteras' ? 1 : 0, 3).map((img, i)=>
-                        <div key={img} className={i === 0 && product.category !== 'billeteras' ? styles.TopProductSection__withInfo : undefined}>
-                            {i === 0 && product.category !== 'billeteras' && <TopMobileInfo product={product} ctaRef={ctaRefMobile} specs={thisSpecs} addToCart={addToCart} /> }
-                            <Image src={img} fill style={{ objectFit: "cover" }} key={img} alt={product.name} />
-                        </div>
-                    )}
+                    {imgs.slice(product.category === 'billeteras' ? 1 : 0, 3).map((img, i)=> {
+                        // on watch pages the first photo fills the screen when the page loads
+                        const isMainPhoto = i === 0 && product.category !== 'billeteras';
+                        return (
+                            <div key={img} className={isMainPhoto ? styles.TopProductSection__withInfo : undefined}>
+                                {isMainPhoto && <TopMobileInfo product={product} ctaRef={ctaRefMobile} specs={thisSpecs} addToCart={addToCart} /> }
+                                <Image 
+                                src={img} 
+                                fill 
+                                sizes={gallerySizes}
+                                loading={isMainPhoto ? "eager" : "lazy"}
+                                fetchPriority={isMainPhoto ? "high" : "auto"}
+                                style={{ objectFit: "cover" }} 
+                                key={img} 
+                                alt={product.name} 
+                                />
+                            </div>
+                        )
+                    })}
                     <div ref={lastPicRef}>
                         <div>
-                            <Image src={imgs[3]} fill style={{ objectFit: "cover" }} alt={product.name} />
+                            <Image src={imgs[3]} fill sizes={gallerySizes} style={{ objectFit: "cover" }} alt={product.name} />
                         </div>
                         <div>
                             <TitleWDescription 
@@ -72,9 +87,10 @@ const TopProductSection:React.FC<TopProductSectionProps> = ({imgs, product, onCt
                 </div>
                 <div className={`${styles.TopProductSection__headerInfo} desktop`} style={shouldLockHeader() ? {top: lockAt, position: "absolute"} : undefined}>
                     <div>
-                        <motion.div
+                        {/* enters with CSS, so the name and price show with the first paint */}
+                        <div
                         ref={ctaRefDesktop}
-                        {...getMotionProps("slideVertical", true)}
+                        className={styles.TopProductSection__enter}
                         >
                             <h1>{product.name}</h1>
                             <div className={styles.TopProductSection__description}>
@@ -97,7 +113,7 @@ const TopProductSection:React.FC<TopProductSectionProps> = ({imgs, product, onCt
                             <div className={styles.TopProductSection__verMas}>
                                 <div onClick={onViewSpecs}>Ver especificaciones</div>
                             </div>
-                        </motion.div>
+                        </div>
                         <PurchaseInfo />
                     </div>
                 </div>
@@ -107,10 +123,9 @@ const TopProductSection:React.FC<TopProductSectionProps> = ({imgs, product, onCt
 
 const TopMobileInfo:React.FC<{product: ProductType, ctaRef:any, specs: SpecType[], addToCart:()=>boolean}> = ({product, ctaRef, specs, addToCart}) => {
     return (
-        <motion.div 
+        <div 
         className={`mobile ${styles.TopProductSection__mobileInfo}`} 
         ref={ctaRef}
-        {...getMotionProps("slideVertical", true)}
         >
             <div className={styles.TopProductSection__namePrice}>   
                 <div>
@@ -134,7 +149,7 @@ const TopMobileInfo:React.FC<{product: ProductType, ctaRef:any, specs: SpecType[
                 </div>
                 <AddToCart onClick={addToCart} product={product.name} />
             </div>
-        </motion.div>
+        </div>
     )
 }
 
@@ -149,15 +164,15 @@ const PurchaseInfo:React.FC = () => {
 
     return (
         <div className={styles.PurchaseInfo}>
-            {items.map((item)=>
-                <motion.div 
+            {items.map((item, i)=>
+                <div 
                 className={styles.PurchaseInfo__item} 
+                style={{animationDelay: `${.3 + i * STAGGER}s`}}
                 key={item.text}
-                {...getMotionProps("stagger", true, {index: items.indexOf(item), delay: .3})}
                 >
                     <div>{item.icon}</div>
                     <div>{item.text}</div>
-                </motion.div>
+                </div>
             )}
         </div>
     )
