@@ -3,9 +3,9 @@ import { useRouter } from 'next/router';
 import { AnimatePresence, MotionConfig, PresenceContext, motion, useIsPresent } from 'framer-motion';
 import MainLayout from '@/components/layouts/MainLayout';
 import smoothscroll from 'smoothscroll-polyfill';
-import TagManager from 'react-gtm-module';
 import { AppProvider } from 'contexts/AppContext';
 import { motionTransition } from '@/utils/index';
+import { startTagsWhenPageIsReady } from '@/utils/analytics';
 import { Manrope } from 'next/font/google';
 import localFont from 'next/font/local';
 import type { AppProps } from 'next/app';
@@ -74,17 +74,9 @@ function MyApp({ Component, pageProps }: CustomAppProps) {
 
   useEffect(()=> {
     smoothscroll.polyfill();
-    TagManager.initialize({gtmId: 'GTM-TMXKLTQ'})
+    // Analytics and the Meta Pixel load once the page is ready, see utils/analytics.ts
+    return startTagsWhenPageIsReady();
   }, [])
-
-  useEffect(()=>{
-    TagManager.dataLayer({
-      dataLayer: {
-        event: 'pageview',
-        pagePath: router.pathname,
-      },
-    });
-  }, [router.pathname])
 
   return (
     <MotionConfig reducedMotion="user" transition={motionTransition("base")}>
